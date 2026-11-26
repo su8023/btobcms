@@ -5,7 +5,7 @@ return [
     'enabled' => env('GEO_BOOST_ENABLED', true),
 
     // AI 引擎生成 FAQ 的数量
-    'faq_count' => 5,
+    'faq_count' => 8,
 
     // AI 引擎 referrer 识别清单（host 片段 → 展示名）
     'engines' => [

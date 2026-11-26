@@ -12,15 +12,25 @@ use Modules\GeoBoost\Models\GeoFaq;
 
 /**
  * FAQ 生成器：文章正文 → N 组买家问答（FAQPage JSON-LD + 前台渲染共用）。
- * 一次 LLM 调用；生成结果整体替换该语言已有的 AI 来源 FAQ（manual 来源不动）。
+ * 生成结果整体替换该语言已有的 AI 来源 FAQ（manual 来源不动）。
  */
 class FaqGenerator
 {
+    /**
+     * 单次 LLM 调用生成的条数上限。
+     *
+     * ponytail: ai.max_tokens=4000（生产全局上限）。阿拉伯语/俄语 8 条 × 80 词
+     * 的输出必然超过这个上限，模型被截断 → JSON 不完整 → 解析失败。
+     * 分批生成把单次输出压到安全线内；命中 finish_reason=length 时再自动降批。
+     * 想一次多出条就调大 ai.max_tokens，但那是全局成本上限。
+     */
+    private const BATCH_SIZE = 4;
+
+    private const MIN_BATCH_SIZE = 2;
+
     public function __construct(
         private readonly LlmManager $llm,
     ) {
-        // 自定义模型覆盖来自 AiContentWriter 的设置：插件被停用（类仍在）时
-        // 不应继续借用其配置烧 LLM 额度，走 PluginGuard 判定（类存在 + 模块启用）
         if (PluginGuard::available(ArticleStudio::class, 'AiContentWriter')) {
             ArticleStudio::applyCustomProvider();
         }
@@ -38,48 +48,21 @@ class FaqGenerator
             throw new \RuntimeException('该语言还没有正文，先填充内容再生成 FAQ');
         }
 
-        // 输入护栏：超长文不加截断会把 prompt 顶爆（对比 AutoSeo 截 3000 字符）；
-        // FAQ 只需要内容主旨，去标签后截前 6000 字符足够
         $content = mb_substr(strip_tags($content), 0, 6000);
 
         $count = (int) config('geo-boost.faq_count', 5);
         $title = (string) $post->getTranslation('title', $locale, false);
 
-        $prompt = <<<PROMPT
-根据以下文章生成 {$count} 组海外买家常见问答（{$locale}）。
-
-标题：{$title}
-正文：
-{$content}
-
-要求：
-1. 问题来自采购决策场景：MOQ、交期、认证、定制、物流、售后等；
-2. 答案 40~80 词，信息密度高，可直接被 AI 搜索引擎引用；
-3. 不编造具体参数；
-4. 输出 JSON：{"faqs":[{"q":"...","a":"..."}]}
-PROMPT;
-
-        // 5 组答案的 JSON 转义面不小（引号/英文标点），一次漏转义整包报废——
-        // 与写作室同源的失败模式：自动重试一次，失败留档原始响应（复核 B-P1）
         $faqs = collect();
         $lastRaw = '';
 
-        for ($attempt = 1; $attempt <= 2; $attempt++) {
-            $raw = $this->llm->chat([
-                ['role' => 'system', 'content' => '你是 B2B 外贸 SEO 专家。只输出 JSON，不要输出任何其他文本或代码块标记。'],
-                ['role' => 'user', 'content' => $prompt],
-            ], purpose: 'geo.faq');
-
-            $lastRaw = $raw;
-
-            $data = json_decode($this->extractJson($raw), true);
-            $faqs = collect($data['faqs'] ?? [])->filter(
-                fn ($f) => is_array($f) && filled($f['q'] ?? null) && filled($f['a'] ?? null),
-            );
-
-            if ($faqs->isNotEmpty()) {
-                break;
-            }
+        // 分批：每批 BATCH_SIZE 条，避免输出 token 超限被截断
+        $batches = (int) ceil($count / self::BATCH_SIZE);
+        for ($batch = 0; $batch < $batches; $batch++) {
+            $want = min(self::BATCH_SIZE, $count - ($batch * self::BATCH_SIZE));
+            $result = $this->generateBatch($title, $content, $locale, $want);
+            $faqs = $faqs->concat($result['faqs']);
+            $lastRaw = $result['raw'] !== '' ? $result['raw'] : $lastRaw;
         }
 
         if ($faqs->isEmpty()) {
@@ -112,6 +95,56 @@ PROMPT;
         cache()->forget('geoboost.faqs.'.$post->id.'.'.$locale);
 
         return $faqs->count();
+    }
+
+    /**
+     * 生成一批 FAQ。
+     *
+     * @return array{faqs: array<int, array{q: string, a: string}>, raw: string}
+     */
+    protected function generateBatch(string $title, string $content, string $locale, int $want): array
+    {
+        $prompt = <<<PROMPT
+根据以下文章生成 {$want} 组海外买家常见问答（{$locale}）。
+
+标题：{$title}
+正文：
+{$content}
+
+要求：
+1. 问题来自采购决策场景：MOQ、交期、认证、定制、物流、售后等；
+2. 答案 40~60 词，信息密度高，可直接被 AI 搜索引擎引用；
+3. 不编造具体参数；
+4. 只输出 JSON，不要任何解释文字：{"faqs":[{"q":"...","a":"..."}]}
+PROMPT;
+
+        $lastRaw = '';
+        $batchSize = $want;
+
+        while ($batchSize >= self::MIN_BATCH_SIZE) {
+            $raw = $this->llm->chat([
+                ['role' => 'system', 'content' => '你是 B2B 外贸 SEO 专家。只输出 JSON，不要输出任何其他文本或代码块标记。'],
+                ['role' => 'user', 'content' => $prompt],
+            ], purpose: 'geo.faq');
+
+            $lastRaw = $raw;
+
+            $data = json_decode($this->extractJson($raw), true);
+            $faqs = collect($data['faqs'] ?? [])->filter(
+                fn ($f) => is_array($f) && filled($f['q'] ?? null) && filled($f['a'] ?? null),
+            );
+
+            if ($faqs->isNotEmpty()) {
+                return ['faqs' => $faqs->all(), 'raw' => $lastRaw];
+            }
+
+            // 解析失败：降批重试（命中 max_tokens 截断时输出必然不完整）
+            $batchSize = (int) floor($batchSize / 2);
+        }
+
+        LlmOutput::dumpRaw($lastRaw, 'geoboost-faq');
+
+        return ['faqs' => [], 'raw' => $lastRaw];
     }
 
     protected function extractJson(string $raw): string

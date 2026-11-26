@@ -12,7 +12,7 @@
         <article class="article">
             <h1>{{ $post->title }}</h1>
             <div class="article-meta">
-                <time datetime="{{ optional($post->published_at)->toIso8601String() }}">{{ optional($post->published_at)->format('Y-m-d') }}</time>
+                <time datetime="{{ optional($post->published_at)->toIso8601String() }}">{{ $post->published_on }}</time>
             </div>
             @if($post->excerpt)
                 <p class="article-excerpt">{{ $post->excerpt }}</p>

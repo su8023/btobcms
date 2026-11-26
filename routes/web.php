@@ -9,6 +9,8 @@ use App\Http\Controllers\Site\PostController;
 use App\Http\Controllers\Site\ProductController;
 use App\Http\Controllers\Site\ServiceController;
 use App\Http\Controllers\Site\SitemapController;
+use App\Http\Controllers\Site\AdvertiseController;
+use App\Http\Controllers\Site\TextPageController;
 use App\Http\Middleware\DetectVisitorLocale;
 use App\Http\Middleware\SetLocale;
 use Illuminate\Support\Facades\Route;
@@ -35,6 +37,10 @@ $registerSiteRoutes = function (string $locale): void {
     Route::get('/products', [ProductController::class, 'index'])->name("{$name}products.index");
     Route::get('/product/{slug}', [ProductController::class, 'show'])->name("{$name}products.show");
     Route::get('/category/{slug}', [CategoryController::class, 'show'])->name("{$name}categories.show");
+    // GEO「看得懂」门：AI 爬虫纯文本版（text/plain），由 llms.txt 与 sitemap-text.xml 同步收录
+    Route::get('/text/faq', [TextPageController::class, 'faq'])->name("{$name}text.faq");
+    Route::get('/text/categories/{slug}', [TextPageController::class, 'category'])->name("{$name}text.categories.show");
+    Route::get('/text/products/{slug}', [TextPageController::class, 'product'])->name("{$name}text.products.show");
     Route::get('/blog', [PostController::class, 'index'])->name("{$name}blog.index");
     Route::get('/blog/{slug}', [PostController::class, 'show'])->name("{$name}blog.show");
     // 草稿签名预览：仅凭带签名 URL 可看（AI 写作室「预览草稿」），无效/过期签名 403
@@ -43,6 +49,7 @@ $registerSiteRoutes = function (string $locale): void {
         ->middleware('signed');
     Route::get('/contact', [PageController::class, 'contact'])->name("{$name}contact");
     Route::get('/about', [PageController::class, 'about'])->name("{$name}about");
+    Route::get('/faq', [PageController::class, 'faq'])->name("{$name}faq");
     Route::get('/privacy', [PageController::class, 'privacy'])->name("{$name}privacy");
     Route::get('/terms', [PageController::class, 'terms'])->name("{$name}terms");
     Route::get('/inquiry-basket', [PageController::class, 'basket'])->name("{$name}basket");
@@ -106,13 +113,18 @@ Route::get('/sitemap.xml', [SitemapController::class, 'index'])->name('sitemap.i
 
 // 分片名可带序号后缀（products-2.xml），见 SitemapController::shardsOf()
 Route::get('/sitemap-{section}.xml', [SitemapController::class, 'section'])
-    ->where('section', 'pages|industries|categories|products|posts|cases(-[0-9]+)?')
+    ->where('section', 'pages|industries|categories|products|posts|cases|text(-[0-9]+)?')
     ->name('sitemap.section');
 
 Route::get('/robots.txt', [SitemapController::class, 'robots'])->name('robots');
 
 // GEO：面向 AI 生成引擎的站点说明
 Route::get('/llms.txt', [SitemapController::class, 'llms'])->name('llms');
+
+// KB99 任务二：站内第一块钱（Featured Supplier Placement）。
+// 双闸门：Setting monetization.featured.enabled + checkout_url 齐备才可见，否则 404（不许半成品上线）。
+// 上线前必须走飞书卡片审批（大哥拍板收款账号与定价）。
+Route::get('/advertise', [AdvertiseController::class, 'show'])->name('advertise');
 
 /*
 |--------------------------------------------------------------------------

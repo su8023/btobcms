@@ -1,6 +1,7 @@
 <?php
 
 return [
+    'display_timezone' => env('SITE_DISPLAY_TIMEZONE', 'Asia/Shanghai'),
 
     'name' => env('SITE_NAME', 'BtoBcms'),
 

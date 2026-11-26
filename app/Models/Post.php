@@ -1,5 +1,4 @@
 <?php
-
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
@@ -10,9 +9,7 @@ class Post extends Model
     use HasTranslations;
 
     public const STATUS_DRAFT = 'draft';
-
     public const STATUS_REVIEW = 'review';
-
     public const STATUS_PUBLISHED = 'published';
 
     protected $fillable = [
@@ -24,10 +21,6 @@ class Post extends Model
 
     protected static function booted(): void
     {
-        // 状态为「已发布」但发布时间为空时自动补 now()——所有写入路径
-        // （后台保存、发布动作、AI 命令）同一兜底。缺这一步时 published()
-        // 过滤掉 published_at 为空的行，文章"已发布"却全站 404（线上实锤）。
-        // 已有值不覆盖：改回草稿再发布不刷新首次发布时间。
         static::saving(static function (self $post): void {
             if ($post->status === self::STATUS_PUBLISHED && $post->published_at === null) {
                 $post->published_at = now();
@@ -41,6 +34,23 @@ class Post extends Model
             'is_ai_generated' => 'boolean',
             'published_at' => 'datetime',
         ];
+    }
+
+    /**
+     * 发布日期（按站点展示时区 Asia/Shanghai）。
+     *
+     * ponytail: 存 UTC、显示 CST，所以凌晨 08:00 前发的文在列表页会显示成前一天。
+     * 这里不改存储时区（历史数据不动），只在渲染层换算。
+     * 要改展示时区就改 config('site.display_timezone')，默认取 env。
+     */
+    public function getPublishedOnAttribute(): ?string
+    {
+        if (!$this->published_at) {
+            return null;
+        }
+        $tz = config('site.display_timezone', 'Asia/Shanghai');
+
+        return $this->published_at->timezone($tz)->format('Y-m-d');
     }
 
     public function author()

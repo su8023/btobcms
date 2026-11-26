@@ -144,6 +144,9 @@ return [
     ],
 
     'blog' => [
+        'hub_title' => 'Buyer FAQ Hub: Factory Verification, Agent Fees, MOQ & QC',
+        'hub_subtitle' => 'The questions every overseas buyer asks before wiring money to China — audit checklists, fee breakdowns and inspection workflows.',
+        'hub_cta' => 'Request a Free Sourcing Quote (RFQ) →',
         'title' => 'Blog & Sourcing Guides',
         'subtitle' => 'Practical sourcing knowledge, factory insights and buying guides from our export team.',
         'read_more' => 'Read more',

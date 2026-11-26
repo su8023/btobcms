@@ -145,6 +145,9 @@ return [
     ],
 
     'blog' => [
+        'hub_title' => 'Centro de preguntas para compradores: verificación de fábrica, honorarios de agente, MOQ y control de calidad',
+        'hub_subtitle' => 'Las preguntas que todo comprador internacional se hace antes de transferir dinero a China: listas de auditoría, desglose de honorarios y flujos de inspección.',
+        'hub_cta' => 'Solicite una cotización de sourcing gratuita (RFQ) →',
         'title' => 'Blog y guías de compra',
         'subtitle' => 'Conocimiento práctico de abastecimiento e información de fábrica de nuestro equipo de exportación.',
         'read_more' => 'Leer más',

@@ -117,6 +117,11 @@ class LlmManager
             'model' => $provider['model'],
             'messages' => $messages,
             'temperature' => $temperature,
+            // 必须显式关闭流式：部分中转网关默认返回 SSE 文本流，
+            // 而 chat() 的调用方都要求一次性拿到完整字符串。
+            // decodeBody 虽有 SSE 重组兜底，但重组只拼 delta.content，
+            // 遇 reasoning_content 分块会得到残缺文本（表现为「AI 返回无法解析」）。
+            'stream' => false,
         ];
 
         $maxTokens = (int) config('ai.max_tokens', 0);
@@ -181,6 +186,10 @@ class LlmManager
 
             if (is_array($delta) && isset($delta['content'])) {
                 $content .= (string) $delta['content'];
+            } elseif (is_array($delta) && isset($delta['reasoning_content'])) {
+                // 推理模型（如 MiniMax-M3）在部分网关下把正文放在
+                // reasoning_content 分块里。只拼 content 会得到残缺文本。
+                $content .= (string) $delta['reasoning_content'];
             }
 
             foreach ((array) ($chunk['choices'] ?? []) as $choice) {

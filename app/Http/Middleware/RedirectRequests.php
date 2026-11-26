@@ -45,6 +45,26 @@ class RedirectRequests
                 return redirect($redirect->to_path, $redirect->code);
             }
 
+            // 旧站 301 规则只存了无语言前缀的 from_path。Googlebot 会主动探测
+            // 本地化变体（实测 /ar/category/steel-pipes、/fr/category/steel-pipes
+            // 全部 404），命中前先剥掉语言前缀再查一次表，跳转目标回挂同一前缀。
+            $segments = explode('/', trim($path, '/'));
+            if (count($segments) >= 2 && in_array($segments[0], config('site.locales', []), true)) {
+                $strippedPath = '/'.implode('/', array_slice($segments, 1));
+                $localized = Redirect::query()->where('from_path', $strippedPath)->first(['to_path', 'code']);
+
+                if ($localized !== null) {
+                    $to = $localized->to_path;
+                    if (str_starts_with($to, '/') && ! str_starts_with($to, '/'.$segments[0].'/')) {
+                        $to = '/'.$segments[0].$to;
+                    }
+
+                    $localized->increment('hits');
+
+                    return redirect($to, $localized->code);
+                }
+            }
+
             // 只给"像真实内容 URL"的路径写负缓存：
             // 否则机器人扫描会为每个随机路径生成一个缓存键，
             // CACHE_STORE=database 时 cache 表会无限膨胀。

@@ -131,6 +131,9 @@ return [
     ],
 
     'blog' => [
+        'hub_title' => 'Centre FAQ acheteurs : vérification d\'usine, honoraires d\'agent, MOQ et contrôle qualité',
+        'hub_subtitle' => 'Les questions que chaque acheteur étranger se pose avant de virer de l\'argent vers la Chine : listes d\'audit, détail des honoraires et processus d\'inspection.',
+        'hub_cta' => 'Demandez un devis de sourcing gratuit (RFQ) →',
         'title' => 'Blog et guides d\u2019achat',
         'subtitle' => 'Connaissances pratiques d\u2019approvisionnement et guides de notre équipe export.',
         'subtitle' => 'Connaissances pratiques d\u2019approvisionnement, informations usine et guides d\u2019achat de notre équipe export.',

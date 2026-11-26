@@ -131,6 +131,9 @@ return [
     ],
 
     'blog' => [
+        'hub_title' => 'Centro domande acquirenti: verifica della fabbrica, commissioni dell\'agente, MOQ e controllo qualità',
+        'hub_subtitle' => 'Le domande che ogni acquirente estero si pone prima di trasferire denaro in Cina: checklist di audit, dettaglio delle commissioni e flussi di ispezione.',
+        'hub_cta' => 'Richiedi un preventivo di sourcing gratuito (RFQ) →',
         'title' => 'Blog e guide per l\u2019acquisto',
         'subtitle' => 'Conoscenze pratiche di sourcing e guide dal nostro team export.',
         'subtitle' => 'Conoscenze pratiche di sourcing, informazioni sulla fabbrica e guide all\u2019acquisto dal nostro team export.',

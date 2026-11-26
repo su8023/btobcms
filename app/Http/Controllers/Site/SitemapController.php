@@ -32,7 +32,7 @@ class SitemapController extends Controller
     {
         $sections = [];
 
-        foreach (['pages', 'industries', 'categories', 'products', 'posts', 'cases'] as $section) {
+        foreach (['pages', 'industries', 'categories', 'products', 'posts', 'text', 'cases'] as $section) {
             if (! $this->sectionAvailable($section)) {
                 continue;
             }
@@ -77,6 +77,7 @@ class SitemapController extends Controller
                 $this->shardQuery(Post::published()->orderBy('id'), $shard),
                 'blog.show',
             ),
+            'text' => $this->textUrls(),
             'cases' => $this->modelUrls(
                 $this->shardQuery(TrustCase::query()->published()->orderBy('id'), $shard),
                 'cases.show',
@@ -112,7 +113,7 @@ class SitemapController extends Controller
                 && $this->trustCasesTableExists();
         }
 
-        return in_array($section, ['pages', 'industries', 'categories', 'products', 'posts'], true);
+        return in_array($section, ['pages', 'industries', 'categories', 'products', 'posts', 'text'], true);
     }
 
     /**
@@ -257,6 +258,7 @@ class SitemapController extends Controller
             '- [All products]('.localized_route('products.index').'): full catalog',
             '- [Contact]('.localized_route('contact').'): request a quote',
             '- [Blog]('.localized_route('blog.index').'): sourcing guides',
+            '- [FAQ]('.localized_route('faq').'): buyer FAQ on MOQ, inspection standards and sourcing process',
             '- [Industries]('.localized_route('industries.index').'): industry-specific sourcing solutions',
             '- [Services]('.localized_route('services.index').'): OEM/ODM, quality control, logistics, sourcing',
         ];
@@ -319,8 +321,65 @@ class SitemapController extends Controller
             }
         }
 
+        // GEO「看得懂」门：AI 可直接解析的纯文本版入口（text/plain，无 HTML/JS 噪音）。
+        // FAQ 枢纽 + 全部类目 + 全部标杆样品，规格以键值对输出。
+        $lines[] = '';
+        $lines[] = '## Machine-readable text versions (AI crawler friendly)';
+        $lines[] = '';
+        $lines[] = '- [Buyer FAQ (text version)]('.localized_route('text.faq').'): all buyer questions and answers as plain text';
+
+        $textCategories = Category::query()
+            ->whereNull('parent_id')
+            ->where('status', true)
+            ->orderBy('sort_order')
+            ->get();
+
+        foreach ($textCategories as $category) {
+            $link = localized_route('text.categories.show', ['slug' => $category->slug]);
+            $lines[] = '- ['.$category->name.' — text version]('.$link.'): category description and benchmark products with MOQ / FOB price / lead time / certifications';
+        }
+
+        $textProducts = Product::published()->orderByDesc('id')->get();
+
+        foreach ($textProducts as $product) {
+            $link = localized_route('text.products.show', ['slug' => $product->slug]);
+            $lines[] = '- ['.$product->name.' — text version]('.$link.'): full specification sheet as plain text';
+        }
+
         return response(implode("\n", $lines)."\n", 200)
             ->header('Content-Type', 'text/markdown; charset=UTF-8');
+    }
+
+    /**
+     * 纯文本版页面（AI 爬虫专用，text/plain）：FAQ 枢纽 + 全部类目 + 全部标杆样品。
+     * 与 modelUrls 同构：每个语种各出一条 <url>、互相引用 hreflang。
+     *
+     * @return array<int, array{url: string, lastmod: ?string, alternates: array<string, string>}>
+     */
+    private function textUrls(): array
+    {
+        $urls = [];
+
+        $faqAlternates = locale_alternates('text.faq');
+        foreach ($faqAlternates as $href) {
+            $urls[] = ['url' => $href, 'lastmod' => null, 'alternates' => $faqAlternates];
+        }
+
+        foreach ($this->modelUrls(
+            Category::query()->where('status', true)->orderBy('id')->cursor(),
+            'text.categories.show',
+        ) as $url) {
+            $urls[] = $url;
+        }
+
+        foreach ($this->modelUrls(
+            Product::published()->orderBy('id')->cursor(),
+            'text.products.show',
+        ) as $url) {
+            $urls[] = $url;
+        }
+
+        return $urls;
     }
 
     /**
@@ -328,7 +387,7 @@ class SitemapController extends Controller
      */
     private function pageUrls(): array
     {
-        $names = ['home', 'contact', 'about', 'services.index', 'industries.index', 'privacy', 'terms'];
+        $names = ['home', 'contact', 'about', 'faq', 'services.index', 'industries.index', 'privacy', 'terms'];
 
         // 目录/博客空库时不提交空壳列表页（纯线索模式：有内容再进 sitemap）
         if (Product::published()->exists()) {
@@ -338,11 +397,15 @@ class SitemapController extends Controller
             $names[] = 'blog.index';
         }
 
-        return array_map(fn (string $name) => [
-            'url' => localized_route($name),
-            'lastmod' => null,
-            'alternates' => locale_alternates($name),
-        ], $names);
+        $urls = [];
+        foreach ($names as $name) {
+            $alternates = locale_alternates($name);
+            foreach ($alternates as $href) {
+                $urls[] = ['url' => $href, 'lastmod' => null, 'alternates' => $alternates];
+            }
+        }
+
+        return $urls;
     }
 
     /**
@@ -355,11 +418,15 @@ class SitemapController extends Controller
         // lastmod 用行业配置文件真实修改时间（内容变更即更新，Google 抓取调度友好）
         $lastmod = date('c', (int) filemtime(config_path('industries.php')));
 
-        return collect(config('industries'))->map(fn (array $industry) => [
-            'url' => localized_route('industries.show', ['slug' => $industry['slug']]),
-            'lastmod' => $lastmod,
-            'alternates' => locale_alternates('industries.show', ['slug' => $industry['slug']]),
-        ])->all();
+        $urls = [];
+        foreach (config('industries') as $industry) {
+            $alternates = locale_alternates('industries.show', ['slug' => $industry['slug']]);
+            foreach ($alternates as $href) {
+                $urls[] = ['url' => $href, 'lastmod' => $lastmod, 'alternates' => $alternates];
+            }
+        }
+
+        return $urls;
     }
 
     /**
@@ -371,11 +438,20 @@ class SitemapController extends Controller
         $urls = [];
         foreach ($models as $model) {
             $params = ['slug' => $model->slug];
-            $urls[] = [
-                'url' => localized_route($routeName, $params),
-                'lastmod' => $model->updated_at?->toAtomString(),
-                'alternates' => locale_alternates($routeName, $params),
-            ];
+            $lastmod = $model->updated_at?->toAtomString();
+            $alternates = locale_alternates($routeName, $params);
+
+            // GSC 的 sitemap API 只把 <loc> 当作提交的 URL，xhtml:link 的
+            // alternate 不计入 submitted/indexed（实测 30 条 vs 232 个真实页面）。
+            // 每个语种各出一条 <url>、互相引用 hreflang，8 语才全部进入
+            // Google 的 sitemap 覆盖统计。
+            foreach ($alternates as $href) {
+                $urls[] = [
+                    'url' => $href,
+                    'lastmod' => $lastmod,
+                    'alternates' => $alternates,
+                ];
+            }
         }
 
         return $urls;

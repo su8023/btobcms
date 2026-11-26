@@ -204,7 +204,7 @@
         <div class="grid grid-3">
             @foreach($caseStudies as $post)
                 <a class="post-card" href="{{ localized_route('blog.show', ['slug' => $post->slug]) }}">
-                    <span class="post-card__date">{{ optional($post->published_at)->format('Y-m-d') }}</span>
+                    <span class="post-card__date">{{ $post->published_on }}</span>
                     <h3>{{ $post->title }}</h3>
                     <p>{{ \Illuminate\Support\Str::limit(strip_tags((string) $post->excerpt), 120) }}</p>
                     <span class="post-card__more">{{ __('site.blog.read_more') }} →</span>
@@ -228,7 +228,7 @@
         <div class="grid grid-3">
             @foreach($latestPosts as $post)
                 <a class="post-card" href="{{ localized_route('blog.show', ['slug' => $post->slug]) }}">
-                    <span class="post-card__date">{{ optional($post->published_at)->format('Y-m-d') }}</span>
+                    <span class="post-card__date">{{ $post->published_on }}</span>
                     <h3>{{ $post->title }}</h3>
                     <p>{{ \Illuminate\Support\Str::limit(strip_tags((string) $post->excerpt), 120) }}</p>
                     <span class="post-card__more">{{ __('site.blog.read_more') }} →</span>

@@ -131,6 +131,9 @@ return [
     ],
 
     'blog' => [
+        'hub_title' => 'Käufer-FAQ-Zentrum: Werksverifizierung, Agenturgebühren, MOQ und Qualitätskontrolle',
+        'hub_subtitle' => 'Die Fragen, die jeder ausländische Einkäufer vor der Überweisung nach China stellt: Audit-Checklisten, Gebührenaufschlüsselung und Inspektionsabläufe.',
+        'hub_cta' => 'Kostenloses Sourcing-Angebot anfordern (RFQ) →',
         'title' => 'Blog & Sourcing-Ratgeber',
         'subtitle' => 'Praktisches Beschaffungswissen und Ratgeber von unserem Exportteam.',
         'subtitle' => 'Praktisches Beschaffungswissen, Werksinformationen und Einkaufsführer von unserem Exportteam.',
