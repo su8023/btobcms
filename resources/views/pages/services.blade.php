@@ -28,6 +28,16 @@
         <div class="cta-band-inline">
             <a href="{{ localized_route('contact') }}" class="btn btn-primary btn-lg">{{ __('site.cta.quote') }}</a>
         </div>
+
+        {{-- 钱页入口：把服务页权重导给两个商业化落地页（内链） --}}
+        <div class="grid grid-2" style="margin-top:28px">
+            <a class="panel-card" href="{{ localized_route('sourcing_agent') }}">
+                <h3>{{ __('money.link_sourcing') }}</h3>
+            </a>
+            <a class="panel-card" href="{{ localized_route('verify_supplier') }}">
+                <h3>{{ __('money.link_verify') }}</h3>
+            </a>
+        </div>
     </div>
 </section>
 

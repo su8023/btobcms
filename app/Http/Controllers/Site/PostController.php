@@ -11,6 +11,7 @@ class PostController extends Controller
     public function index()
     {
         $posts = Post::published()
+            ->select(['id', 'slug', 'title', 'excerpt', 'published_at', 'type', 'status'])
             ->orderByDesc('published_at')
             ->paginate(10)
             ->withQueryString();

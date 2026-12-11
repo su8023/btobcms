@@ -63,9 +63,12 @@
             </div>
         </div>
 
+        @include('partials.rfq-cta', ['source' => 'category'])
+
         @if($category->description)
             <div class="category-description">{!! $category->description !!}</div>
         @endif
+
     </div>
 </section>
 @endsection

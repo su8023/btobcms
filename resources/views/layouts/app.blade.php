@@ -10,7 +10,7 @@
     <link rel="icon" href="{{ asset('favicon.svg') }}" type="image/svg+xml">
     <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="any">
     <link rel="apple-touch-icon" href="{{ asset('favicon.svg') }}">
-    @include('partials.seo', ['seo' => $seo ?? null, 'jsonLd' => $jsonLd ?? null, 'noindex' => $noindex ?? false])
+    @include('partials.seo', ['seo' => $seo ?? null, 'jsonLd' => $jsonLd ?? null, 'noindex' => $noindex ?? (request()->integer('page', 1) > 1 ? 'noindex,follow' : false)])
     <link rel="stylesheet" href="{{ asset('css/site.css') }}?v={{ filemtime(public_path('css/site.css')) }}">
     {{-- 激活主题的样式（在核心之后加载，可覆盖任意变量与组件样式） --}}
     @if($themeAssetsUrl = \App\Services\ThemeManager::assetsUrl())
@@ -67,6 +67,7 @@
                 <a href="{{ localized_route('industries.index') }}" @if(request()->routeIs('*.industries.*')) aria-current="page" @endif>{{ __('site.nav.industries') }}</a>
                 <a href="{{ localized_route('services.index') }}" @if(request()->routeIs('*.services.*')) aria-current="page" @endif>{{ __('site.nav.services') }}</a>
                 <a href="{{ localized_route('blog.index') }}">{{ __('site.nav.blog') }}</a>
+                <a href="{{ localized_route('tools.index') }}" @if(request()->routeIs('*.tools.*', 'tools.*')) aria-current="page" @endif>{{ match(app()->getLocale()) { 'de'=>'Rechner', 'es'=>'Herramientas', 'fr'=>'Outils', 'it'=>'Strumenti', 'pt'=>'Calculadoras', 'ru'=>'Инструменты', 'ar'=>'أدوات', default=>'Tools' } }}</a>
                 <a href="{{ localized_route('about') }}">{{ __('site.nav.about') }}</a>
                 <a href="{{ localized_route('contact') }}">{{ __('site.nav.contact') }}</a>
             </nav>

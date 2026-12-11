@@ -221,7 +221,16 @@ class GscFetcher
         // 而 gsc_daily 按天存储、衰退预警按 date 分组环比都依赖逐日数据。
         // GSC 在 date+page+query+country 四维下可能返回 0 行（query/country 维度
         // 无法满足），故降维取数：先 date+page，仍为 0 行再退到 date（只退一次）。
-        $dimensions = ['date', 'page'];
+        // 维度阶梯：优先取全维度（含 query / country），拿不到再逐级降维。
+        // 2026-12-10：原实现只用 date+page，导致 query / country 两列全空，
+        // 看板看不到关键词与国家分布（SEO 报表最大盲区）。
+        $dimensionLadder = [
+            ['date', 'page', 'query', 'country'],
+            ['date', 'page'],
+            ['date'],
+        ];
+        $dimensions = $dimensionLadder[0];
+        $ladderStep = 0;
         $fellBack = false;
 
         for ($page = 0; $page < $maxPages; $page++) {
@@ -239,10 +248,11 @@ class GscFetcher
 
             $rows = (array) $response->json('rows', []);
 
-            // 0 行 → 降维重试一次（维度变少，起始行归零）
-            if ($rows === [] && ! $fellBack && $startRow === 0) {
+            // 0 行 → 降一档维度重试（起始行归零）
+            if ($rows === [] && $startRow === 0 && $ladderStep < count($dimensionLadder) - 1) {
+                $ladderStep++;
+                $dimensions = $dimensionLadder[$ladderStep];
                 $fellBack = true;
-                $dimensions = ['date'];
                 $startRow = 0;
                 $response = Http::withToken($accessToken)->post($endpoint, [
                     'startDate' => $startDate,

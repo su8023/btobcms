@@ -38,12 +38,14 @@ class HomeController extends Controller
             ->get();
 
         $latestPosts = Post::published()
+            ->select(['id', 'slug', 'title', 'excerpt', 'published_at', 'type', 'status'])
             ->orderByDesc('published_at')
             ->take(3)
             ->get();
 
         // 案例研究（problem–solution–results 型内容是工业买家的关键信任信号），无内容时整段隐藏
         $caseStudies = Post::published()
+            ->select(['id', 'slug', 'title', 'excerpt', 'published_at', 'type', 'status'])
             ->where('type', 'case')
             ->orderByDesc('published_at')
             ->take(3)

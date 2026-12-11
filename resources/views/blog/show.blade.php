@@ -17,6 +17,7 @@
             @if($post->excerpt)
                 <p class="article-excerpt">{{ $post->excerpt }}</p>
             @endif
+            @include('partials.article-quick-cta')
             <div class="article-body">{!! $post->content !!}</div>
 
             @foreach(\App\Support\Slots::get('post_bottom') as $postBottomView)
@@ -24,7 +25,10 @@
             @endforeach
         </article>
 
+        @include('partials.rfq-cta', ['source' => 'article'])
+
         <a class="btn btn-ghost" href="{{ localized_route('blog.index') }}">← {{ __('site.blog.back') }}</a>
+
     </div>
 </section>
 @endsection

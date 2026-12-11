@@ -10,7 +10,7 @@
                 'transparent-pricing-vs-hidden-kickbacks-china-sourcing-agent-guide',
                 'small-moq-negotiation-strategies-chinese-factories-for-new-brands',
                 '1688-sourcing-aql-2-5-quality-control-fbm-prep-workflow',
-            ])->where('status', 'published')->orderBy('id')->get();
+            ])->select(['id', 'slug', 'title', 'excerpt', 'published_at', 'type', 'status'])->where('status', 'published')->orderBy('id')->get();
         @endphp
         <h2>{{ __('site.blog.hub_title') }}</h2>
         <p>{{ __('site.blog.hub_subtitle') }}</p>

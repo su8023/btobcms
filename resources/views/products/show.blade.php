@@ -63,6 +63,16 @@
                     </table>
                 @endif
 
+                @if(!empty($qa))
+                    <h2 class="product-subhead">{{ __('product_qa.title') }}</h2>
+                    <dl class="qa-list">
+                        @foreach($qa as $item)
+                            <dt>{{ $item['q'] }}</dt>
+                            <dd>{{ $item['a'] }}</dd>
+                        @endforeach
+                    </dl>
+                @endif
+
                 @if($product->description)
                     <div class="product-description">{!! $product->description !!}</div>
                 @endif
