@@ -215,6 +215,9 @@ class SitemapController extends Controller
             "User-agent: ChatGPT-User\nAllow: /\n\n".
             "User-agent: ClaudeBot\nAllow: /\n\n".
             "User-agent: PerplexityBot\nAllow: /\n\n".
+            "User-agent: Perplexity-User\nAllow: /\n\n".
+            "User-agent: Claude-SearchBot\nAllow: /\n\n".
+            "User-agent: Claude-User\nAllow: /\n\n".
             "User-agent: Google-Extended\nAllow: /\n\n".
             "User-agent: Applebot-Extended\nAllow: /\n\n".
             "User-agent: Bytespider\nAllow: /\n\n".
@@ -387,7 +390,7 @@ class SitemapController extends Controller
      */
     private function pageUrls(): array
     {
-        $names = ['home', 'contact', 'about', 'faq', 'services.index', 'industries.index', 'privacy', 'terms'];
+        $names = ['home', 'contact', 'about', 'faq', 'services.index', 'sourcing_agent', 'verify_supplier', 'tools.index', 'tools.aql', 'tools.landed_cost', 'tools.cbm', 'industries.index', 'privacy', 'terms'];
 
         // 目录/博客空库时不提交空壳列表页（纯线索模式：有内容再进 sitemap）
         if (Product::published()->exists()) {

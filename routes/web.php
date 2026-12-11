@@ -11,6 +11,7 @@ use App\Http\Controllers\Site\ServiceController;
 use App\Http\Controllers\Site\SitemapController;
 use App\Http\Controllers\Site\AdvertiseController;
 use App\Http\Controllers\Site\TextPageController;
+use App\Http\Controllers\Site\ToolController;
 use App\Http\Middleware\DetectVisitorLocale;
 use App\Http\Middleware\SetLocale;
 use Illuminate\Support\Facades\Route;
@@ -34,6 +35,13 @@ $registerSiteRoutes = function (string $locale): void {
     Route::get('/industries', [IndustryController::class, 'index'])->name("{$name}industries.index");
     Route::get('/industries/{slug}', [IndustryController::class, 'show'])->name("{$name}industries.show");
     Route::get('/services', [ServiceController::class, 'index'])->name("{$name}services.index");
+    // 钱页（商业化落地页）：SERP 由内页/服务页占位，这两页吃 "china sourcing agent" 与 "verify supplier" 词簇
+    Route::get('/sourcing-agent-china', [ServiceController::class, 'sourcingAgent'])->name("{$name}sourcing_agent");
+    Route::get('/verify-chinese-supplier-checklist', [ServiceController::class, 'verifySupplier'])->name("{$name}verify_supplier");
+    Route::get('/tools', [ToolController::class, 'index'])->name("{$name}tools.index");
+    Route::get('/tools/aql-calculator', [ToolController::class, 'aql'])->name("{$name}tools.aql");
+    Route::get('/tools/landed-cost-calculator', [ToolController::class, 'landedCost'])->name("{$name}tools.landed_cost");
+    Route::get('/tools/cbm-calculator', [ToolController::class, 'cbm'])->name("{$name}tools.cbm");
     Route::get('/products', [ProductController::class, 'index'])->name("{$name}products.index");
     Route::get('/product/{slug}', [ProductController::class, 'show'])->name("{$name}products.show");
     Route::get('/category/{slug}', [CategoryController::class, 'show'])->name("{$name}categories.show");
