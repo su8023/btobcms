@@ -11,6 +11,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\LazyCollection;
 use Modules\TrustBuilder\Models\TrustCase;
 use Nwidart\Modules\Facades\Module;
@@ -448,11 +449,26 @@ class SitemapController extends Controller
             // alternate 不计入 submitted/indexed（实测 30 条 vs 232 个真实页面）。
             // 每个语种各出一条 <url>、互相引用 hreflang，8 语才全部进入
             // Google 的 sitemap 覆盖统计。
+            // 产品页附 <image:image>，让 Google Images 能拿到每个 SKU 的图。
+            // 规范要求同一 URL 最多 1000 张图，这里每个产品只有 1 张主图。
+            $images = [];
+            if ($model instanceof Product) {
+                $img = $model->images()->first();
+                if ($img) {
+                    // image:loc 必须是绝对 URL，Google 不会解析相对路径
+                    $images[] = [
+                        'loc' => rtrim((string) config('app.url'), '/').'/'.ltrim(Storage::url($img->path), '/'),
+                        'title' => (string) $model->getTranslation('name', app()->getLocale()),
+                    ];
+                }
+            }
+
             foreach ($alternates as $href) {
                 $urls[] = [
                     'url' => $href,
                     'lastmod' => $lastmod,
                     'alternates' => $alternates,
+                    'images' => $images,
                 ];
             }
         }

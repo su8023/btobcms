@@ -13,7 +13,8 @@
     }
 @endphp
 @if($logoUrl)
-    <img src="{{ $logoUrl }}" alt="" class="brand-mark-img" width="30" height="30">
+    {{-- alt 写品牌名而不是留空：图片搜索与无障碍都需要可读的品牌标识 --}}
+    <img src="{{ $logoUrl }}" alt="{{ $siteName ?? config('app.name') }}" class="brand-mark-img" width="30" height="30">
 @else
     <svg class="brand-mark-svg" viewBox="0 0 32 32" fill="none" aria-hidden="true">
         <path d="M16 2.4 27.6 9.1v13.8L16 29.6 4.4 22.9V9.1L16 2.4Z" stroke="currentColor" stroke-width="2.7" stroke-linejoin="round"/>
