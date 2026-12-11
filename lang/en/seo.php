@@ -47,4 +47,29 @@ return [
         'title' => 'Terms of Service | {site}',
         'description' => 'How inquiries, quotations, orders, payment terms and quality claims work when sourcing with us.',
     ],
+
+    'faq' => [
+        'title' => 'Sourcing FAQ: MOQ, AQL QC, Lead Times & Incoterms | {site}',
+        'description' => 'Answers to the questions importers ask most: minimum order quantity, AQL 2.5 inspection, sample lead time, factory verification and shipping terms.',
+    ],
+    'tools' => [
+        'index' => [
+            'title' => 'China Sourcing Calculators & QC Tools (ISO 2859-1, DDP, CBM) | {site}',
+            'description' => 'Free tools for importers: AQL 2.5 sample size calculator per ISO 2859-1, FOB-to-DDP landed cost calculator and CBM container load calculator.',
+        ],
+    ],
+    // === 模型页（产品/分类/文章）TDK 本地化模板 ===
+    // 商品名本身保持工业级英文（跨境 B2B 通用术语），仅把周边模板本地化。
+    'product' => [
+        'title' => "{name} Manufacturer & Supplier | {site}",
+        'description' => "Buy {name} direct from {site}: wholesale factory price, MOQ {moq}, OEM/ODM available. Request a quote today.",
+    ],
+    'category' => [
+        'title' => "{name} Manufacturers & Suppliers | {site}",
+        'description' => "Source {name} from verified manufacturers on {site}. Wholesale prices, quality inspection and OEM support.",
+    ],
+    'post' => [
+        'title' => "{name} | {site}",
+        'description' => "Expert guide from {site}: sourcing tips, specifications and buying advice for global B2B buyers.",
+    ],
 ];

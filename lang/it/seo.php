@@ -47,4 +47,29 @@ return [
         'title' => 'Termini di Servizio | {site}',
         'description' => 'Come funzionano richieste, preventivi, ordini, pagamento e reclami di qualità.',
     ],
+
+    'faq' => [
+        'title' => 'FAQ di Approvvigionamento: MOQ, Controllo AQL, Tempi | {site}',
+        'description' => 'Risposte alle domande più frequenti degli importatori: ordine minimo, ispezione AQL 2.5, tempi del campione, verifica della fabbrica e condizioni di spedizione.',
+    ],
+    'tools' => [
+        'index' => [
+            'title' => 'Calcolatori di Approvvigionamento e Strumenti QC (ISO 2859-1, DDP, CBM) | {site}',
+            'description' => 'Strumenti gratuiti per importatori: calcolatore del campione AQL 2.5 secondo ISO 2859-1, calcolatore del costo reso DDP e calcolatore del carico CBM.',
+        ],
+    ],
+    // === 模型页（产品/分类/文章）TDK 本地化模板 ===
+    // 商品名本身保持工业级英文（跨境 B2B 通用术语），仅把周边模板本地化。
+    'product' => [
+        'title' => "{name} | Produttore e Fornitore | {site}",
+        'description' => "Acquista {name} direttamente da {site}: prezzo di fabbrica all'ingrosso, MOQ {moq}, servizi OEM/ODM. Richiedi un preventivo oggi.",
+    ],
+    'category' => [
+        'title' => "{name} | Produttori e Fornitori | {site}",
+        'description' => "Approvvigionati di {name} da produttori verificati su {site}. Prezzi all'ingrosso, controllo qualità e supporto OEM.",
+    ],
+    'post' => [
+        'title' => "{name} | {site}",
+        'description' => "Guida esperta di {site}: consigli di approvvigionamento, specifiche e raccomandazioni per acquirenti B2B globali.",
+    ],
 ];

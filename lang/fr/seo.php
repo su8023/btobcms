@@ -47,4 +47,29 @@ return [
         'title' => 'Conditions d\x27Utilisation | {site}',
         'description' => 'Fonctionnement des demandes, devis, commandes, paiement et réclamations qualité.',
     ],
+
+    'faq' => [
+        'title' => 'FAQ d\'Approvisionnement : MOQ, Contrôle AQL, Délais | {site}',
+        'description' => 'Réponses aux questions les plus fréquentes des importateurs : commande minimum, inspection AQL 2.5, délai d\'échantillon, vérification d\'usine et conditions d\'expédition.',
+    ],
+    'tools' => [
+        'index' => [
+            'title' => 'Calculateurs d\'Approvisionnement et Outils QC (ISO 2859-1, DDP, CBM) | {site}',
+            'description' => 'Outils gratuits pour les importateurs : calculateur d\'échantillon AQL 2.5 selon ISO 2859-1, calculateur de coût rendu DDP et calculateur de chargement CBM.',
+        ],
+    ],
+    // === 模型页（产品/分类/文章）TDK 本地化模板 ===
+    // 商品名本身保持工业级英文（跨境 B2B 通用术语），仅把周边模板本地化。
+    'product' => [
+        'title' => "{name} | Fabricant et Fournisseur | {site}",
+        'description' => "Achetez {name} directement chez {site}: prix d'usine en gros, MOQ {moq}, services OEM/ODM. Demandez un devis aujourd'hui.",
+    ],
+    'category' => [
+        'title' => "{name} | Fabricants et Fournisseurs | {site}",
+        'description' => "Approvisionnez {name} auprès de fabricants vérifiés sur {site}. Prix de gros, contrôle qualité et support OEM.",
+    ],
+    'post' => [
+        'title' => "{name} | {site}",
+        'description' => "Guide expert de {site}: conseils d'approvisionnement, spécifications et recommandations pour les acheteurs B2B internationaux.",
+    ],
 ];

@@ -47,4 +47,29 @@ return [
         'title' => 'Nutzungsbedingungen | {site}',
         'description' => 'Wie Anfragen, Angebote, Bestellungen, Zahlungsbedingungen und Qualitätsreklamationen ablaufen.',
     ],
+
+    'faq' => [
+        'title' => 'Einkauf FAQ: MOQ, AQL-Prüfung, Lieferzeiten & Incoterms | {site}',
+        'description' => 'Antworten auf die häufigsten Fragen von Importeuren: Mindestbestellmenge, AQL-2.5-Prüfung, Musterlaufzeit, Werksverifizierung und Lieferbedingungen.',
+    ],
+    'tools' => [
+        'index' => [
+            'title' => 'China-Beschaffungsrechner & QS-Werkzeuge (ISO 2859-1, DDP, CBM) | {site}',
+            'description' => 'Kostenlose Werkzeuge für Importeure: AQL-2.5-Stichprobenrechner nach ISO 2859-1, DDP-Landed-Cost-Rechner und CBM-Containerlade-Rechner.',
+        ],
+    ],
+    // === 模型页（产品/分类/文章）TDK 本地化模板 ===
+    // 商品名本身保持工业级英文（跨境 B2B 通用术语），仅把周边模板本地化。
+    'product' => [
+        'title' => "{name} | Hersteller & Lieferant | {site}",
+        'description' => "Kaufen Sie {name} direkt bei {site}: Großhandels-Werkspreis, MOQ {moq}, OEM/ODM verfügbar. Jetzt Angebot anfordern.",
+    ],
+    'category' => [
+        'title' => "{name} | Hersteller & Lieferanten | {site}",
+        'description' => "Beschaffen Sie {name} bei geprüften Herstellern auf {site}. Großhandelspreise, Qualitätsprüfung und OEM-Support.",
+    ],
+    'post' => [
+        'title' => "{name} | {site}",
+        'description' => "Expertenleitfaden von {site}: Beschaffungstipps, Spezifikationen und Kauftipps für globale B2B-Einkäufer.",
+    ],
 ];

@@ -47,4 +47,29 @@ return [
         'title' => 'Términos del Servicio | {site}',
         'description' => 'Cómo funcionan consultas, cotizaciones, pedidos, pagos y reclamaciones de calidad con nosotros.',
     ],
+
+    'faq' => [
+        'title' => 'Preguntas Frecuentes de Abastecimiento: MOQ, QC AQL, Plazos | {site}',
+        'description' => 'Respuestas a las dudas más comunes del importador: pedido mínimo, inspección AQL 2.5, plazo de muestra, verificación de fábrica y condiciones de envío.',
+    ],
+    'tools' => [
+        'index' => [
+            'title' => 'Calculadoras de Abastecimiento y Herramientas QC (ISO 2859-1, DDP, CBM) | {site}',
+            'description' => 'Herramientas gratuitas para importadores: calculadora de tamaño de muestra AQL 2.5 según ISO 2859-1, calculadora de costo puesto en destino DDP y calculadora de carga CBM.',
+        ],
+    ],
+    // === 模型页（产品/分类/文章）TDK 本地化模板 ===
+    // 商品名本身保持工业级英文（跨境 B2B 通用术语），仅把周边模板本地化。
+    'product' => [
+        'title' => "{name} | Fabricante y Proveedor | {site}",
+        'description' => "Compra {name} directamente de {site}: precio de fábrica al por mayor, MOQ {moq}, servicio OEM/ODM. Solicita presupuesto hoy.",
+    ],
+    'category' => [
+        'title' => "{name} | Fabricantes y Proveedores | {site}",
+        'description' => "Abastece {name} de fabricantes verificados en {site}. Precios mayoristas, inspección de calidad y soporte OEM.",
+    ],
+    'post' => [
+        'title' => "{name} | {site}",
+        'description' => "Guía experta de {site}: consejos de abastecimiento, especificaciones y recomendaciones de compra para compradores B2B globales.",
+    ],
 ];

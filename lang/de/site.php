@@ -1,6 +1,9 @@
 <?php
 
 return [
+
+    // 站点品牌名（按语种本地化）。site_name() 优先读这里，缺失时回退 settings 的全局 site.name。
+    'name' => 'Chinesischer Lieferant',
     'brand_slogan' => 'Beschaffung jedes Produkts direkt aus den besten Fabriken Chinas',
 
     'nav' => [
@@ -12,6 +15,7 @@ return [
         'blog' => 'Blog',
         'about' => 'Über uns',
         'contact' => 'Kontakt',
+        'tools' => 'Werkzeuge',
     ],
 
     'cta' => [
