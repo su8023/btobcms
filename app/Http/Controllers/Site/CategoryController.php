@@ -77,14 +77,9 @@ class CategoryController extends Controller
             'activeFilters' => $filters,
             'hotChips' => Product::hotKeywordChips(5, $category->id),
             'seo' => Seo::for($category, 'categories.show', $routeParams),
-            'jsonLd' => [
-                '@context' => 'https://schema.org',
-                '@type' => 'BreadcrumbList',
-                'itemListElement' => [
-                    ['@type' => 'ListItem', 'position' => 1, 'name' => __('site.nav.home'), 'item' => localized_route('home')],
-                    ['@type' => 'ListItem', 'position' => 2, 'name' => $category->name, 'item' => localized_route('categories.show', $routeParams)],
-                ],
-            ],
+            // BreadcrumbList 改由 Seo::for() 的 bag 统一注入 partials/seo.blade.php，
+            // 避免同一页面输出两份 BreadcrumbList。
+            'jsonLd' => [],
         ]);
     }
 

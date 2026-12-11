@@ -2,6 +2,7 @@
 
 use App\Models\Setting;
 use App\Models\User;
+use Illuminate\Support\Facades\Lang;
 
 /**
  * 全站多语言路由辅助函数。
@@ -27,6 +28,18 @@ if (! function_exists('site_name')) {
      */
     function site_name(): string
     {
+        // 按语种本地化的品牌名优先（lang/<locale>/site.php 的 'name'）。
+        // 背景：settings 表的 site.name 是单一全局字符串（英文 "Chinese supplier"），
+        // Seo::page() 的语言包模板用 {site} 拼标题尾巴 → 7 个语种都拖英文尾巴。
+        // 回退链：语言包 → 后台设置 → env SITE_NAME。
+        $locale = app()->getLocale();
+        if (Lang::has('site.name', $locale)) {
+            $localized = trim((string) __('site.name', [], $locale));
+            if ($localized !== '') {
+                return $localized;
+            }
+        }
+
         return (string) site_setting('site.name', config('site.name'));
     }
 }

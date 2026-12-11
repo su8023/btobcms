@@ -9,7 +9,7 @@
 <title>{{ $title }}</title>
 <meta name="description" content="{{ $description }}">
 @if(!empty($noindex))
-    <meta name="robots" content="noindex,nofollow">
+    <meta name="robots" content="{{ is_string($noindex) ? $noindex : 'noindex,nofollow' }}">
 @endif
 <link rel="canonical" href="{{ $canonical }}">
 @if(!empty($alternates))
@@ -36,7 +36,12 @@
             <script type="application/ld+json">{!! json_encode($graph, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
         @endif
     @endforeach
-@else
+@endif
+@if(!empty($seo['breadcrumbs']) && count($seo['breadcrumbs']) > 1)
+    {{-- BreadcrumbList：视觉面包屑的层级喂给搜索引擎，URL 才会以面包屑形式显示在结果里 --}}
+    <script type="application/ld+json">{!! json_encode(\App\Support\Breadcrumb::jsonLd($seo['breadcrumbs']), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
+@endif
+@if(empty($jsonLd))
     {{-- 兜底：未显式提供结构化数据的页面输出基础 WebPage 图，保证全站 JSON-LD 覆盖。
         注意：键 '@context' 不能直接写——Livewire 注册了 @context 指令，Blade 编译器会把
         {!! !!} 内的该 token 编译成 PHP 代码、损坏结构化数据；用拼接躲开指令扫描。 --}}

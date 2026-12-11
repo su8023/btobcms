@@ -54,16 +54,27 @@ class Seo
 
         $meta = method_exists($model, 'seoMeta') ? $model->seoMeta : null;
 
+        // 优先级：单条 seoMeta → 当前语言语言包模板（seo.<type>.title）→ config 兜底
+        // 语言包模板是 8 语本地化的，否则产品页标题里的
+        // "Manufacturer & Supplier" 在 /de、/ru 页面上仍是英文。
+        $langTitleTpl = Lang::has("seo.{$type}.title", $locale)
+            ? strtr((string) __("seo.{$type}.title"), $replace)
+            : null;
+
         $title = trim((string) ($meta?->getTranslation('title', $locale) ?? ''));
         if ($title === '') {
-            $title = strtr((string) config("site.seo.{$type}.title", '{name} | {site}'), $replace);
+            $title = $langTitleTpl ?? strtr((string) config("site.seo.{$type}.title", '{name} | {site}'), $replace);
         }
+
+        $langDescTpl = Lang::has("seo.{$type}.description", $locale)
+            ? strtr((string) __("seo.{$type}.description"), $replace)
+            : null;
 
         $description = trim((string) ($meta?->getTranslation('description', $locale) ?? ''));
         if ($description === '') {
             $description = $summary !== ''
                 ? $summary
-                : strtr((string) config("site.seo.{$type}.description", ''), $replace);
+                : ($langDescTpl ?? strtr((string) config("site.seo.{$type}.description", ''), $replace));
         }
 
         return self::bag(
@@ -72,6 +83,7 @@ class Seo
             $routeName,
             $routeParams,
             $type === 'post' ? 'article' : 'product',
+            Breadcrumb::forModel($model),
         );
     }
 
@@ -102,7 +114,14 @@ class Seo
         $title = $settingTitle ?? $langTitle ?? strtr((string) ($cfg['title'] ?? $site), ['{site}' => $site]);
         $description = $settingDescription ?? $langDescription ?? strtr((string) ($cfg['description'] ?? ''), ['{site}' => $site]);
 
-        return self::bag($title, $description, $key, [], 'website');
+        $pageCrumbs = [
+            ['name' => __('site.nav.home'), 'url' => localized_route('home')],
+        ];
+        if ($title !== '') {
+            $pageCrumbs[] = ['name' => $title, 'url' => localized_route($key)];
+        }
+
+        return self::bag($title, $description, $key, [], 'website', $pageCrumbs);
     }
 
     /**
@@ -148,7 +167,7 @@ class Seo
      * @param  array<string, string>  $routeParams
      * @return array{title: string, description: string, canonical: string, alternates: array<string, string>, og: array<string, string>}
      */
-    private static function bag(string $title, string $description, string $routeName, array $routeParams, string $ogType): array
+    private static function bag(string $title, string $description, string $routeName, array $routeParams, string $ogType, array $breadcrumbs = []): array
     {
         $canonical = localized_route($routeName, $routeParams);
 
@@ -157,12 +176,83 @@ class Seo
             'description' => mb_substr($description, 0, 300),
             'canonical' => $canonical,
             'alternates' => locale_alternates($routeName, $routeParams),
+            'breadcrumbs' => $breadcrumbs,
             'og' => [
                 'title' => $title,
                 'description' => $description,
                 'type' => $ogType,
                 'url' => $canonical,
+                'image' => self::ogImage($routeName, $routeParams),
             ],
         ];
+    }
+
+    /**
+     * 每页专属的 og:image。
+     *
+     * 背景：全站此前只输出 images/og-default.png 一张默认图 → 搜索结果与社交分享
+     * 没有任何差异化，AI 抓取器也取不到页面级图像语义。
+     * 规则：
+     *   - 文章页   → public/images/og/post-<slug>.jpg
+     *   - 产品页   → public/images/og/product-<slug>.jpg（缺失时回退 page-home）
+     *   - 静态页   → public/images/og/page-<key>.jpg（缺失时回退 page-home）
+     *   - 分类页   → page-products
+     * 找不到就返回 null，让 partial 落到默认图。
+     */
+    private static function ogImage(string $routeName, array $routeParams): ?string
+    {
+        $public = '/public/images/og';
+        $slug = (string) ($routeParams['slug'] ?? '');
+
+        $candidates = [];
+
+        // 注意：blog.index 也含 "blog."，所以要先判定「单条详情页」再回退到静态页。
+        if ($routeName === 'blog.show') {
+            $candidates[] = 'post-'.$slug.'.jpg';
+        } elseif ($routeName === 'products.show') {
+            $candidates[] = 'product-'.$slug.'.jpg';
+        } elseif ($routeName === 'categories.show') {
+            $candidates[] = 'page-products.jpg';
+        } elseif ($routeName === 'home') {
+            $candidates[] = 'page-home.jpg';
+        } else {
+            // 静态页：key 形如 blog.index / products.index / faq / tools.index
+            $key = preg_replace('/\.index$/', '', $routeName);
+
+            // 特殊键位映射（Seo::page 的 key 与 OG 文件名不一致的）
+            $map = [
+                'sourcing_agent' => 'page-sourcing-agent-china.jpg',
+                'verify_supplier' => 'page-verify-chinese-supplier-checklist.jpg',
+                'tools' => 'page-tools.jpg',
+                'tools.aql' => 'page-tools.jpg',
+                'tools.landed_cost' => 'page-tools.jpg',
+                'tools.cbm' => 'page-tools.jpg',
+                'blog' => 'page-blog.jpg',
+                'products' => 'page-products.jpg',
+                'services' => 'page-services.jpg',
+                'industries' => 'page-industries.jpg',
+                'contact' => 'page-contact.jpg',
+                'about' => 'page-about.jpg',
+                'faq' => 'page-faq.jpg',
+                'home' => 'page-home.jpg',
+            ];
+            if (isset($map[$routeName])) {
+                $candidates[] = $map[$routeName];
+            }
+            if (isset($map[$key])) {
+                $candidates[] = $map[$key];
+            }
+            $candidates[] = 'page-'.$key.'.jpg';
+        }
+
+        $candidates[] = 'page-home.jpg';
+
+        foreach ($candidates as $file) {
+            if (is_file(public_path('images/og/'.$file))) {
+                return asset('images/og/'.$file);
+            }
+        }
+
+        return null;
     }
 }
