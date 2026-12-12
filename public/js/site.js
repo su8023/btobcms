@@ -173,13 +173,23 @@
                     return body;
                 });
             })
-            .then(function () {
+            .then(function (body) {
                 form.reset();
                 clearFormErrors(form);
                 if (successEl) successEl.hidden = false;
                 // 询盘篮提交成功后清空
                 if (form.hasAttribute('data-basket-form')) {
                     setBasket([]);
+                }
+                // GA4 转化事件：此前提交成功后完全没有上报，GA4 里看不到
+                // generate_lead，转化漏斗末端是断的。
+                if (typeof window.gtag === 'function') {
+                    window.gtag('event', 'generate_lead', {
+                        'event_category': 'inquiry',
+                        'event_label': form.dataset.source || 'form',
+                        'value': 1,
+                        'currency': 'USD'
+                    });
                 }
             })
             .catch(function (e) {
