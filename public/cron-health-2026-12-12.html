@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Cron Health Watchdog · Hermes 全域巡检</title>
+<style>:root{
+  --bg:#0b1622; --panel:#111f2e; --panel2:#16283a; --line:#22374d;
+  --tx:#e8f0f8; --tx2:#9fb4c9; --tx3:#6f879e;
+  --acc:#ff8a00; --acc2:#4da3ff; --ok:#3ddc97; --warn:#ffc53d; --bad:#ff5c6c;
+  --r:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:linear-gradient(160deg,#0b1622 0%,#0e1c2b 55%,#0b1622 100%);
+  color:var(--tx);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  -webkit-font-smoothing:antialiased;padding:28px 20px 60px;line-height:1.5;position:relative}
+.wrap{max-width:1240px;margin:0 auto;position:relative;z-index:1}
+.wm{position:fixed;inset:0;pointer-events:none;z-index:0;display:grid;place-items:center;
+  font-size:78px;font-weight:800;color:rgba(255,255,255,.016);letter-spacing:14px;
+  transform:rotate(-22deg);user-select:none}
+
+/* header */
+.hd{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;
+  padding:22px 26px;background:linear-gradient(135deg,var(--panel) 0%,var(--panel2) 100%);
+  border:1px solid var(--line);border-radius:var(--r);margin-bottom:18px;
+  position:relative;overflow:hidden}
+.hd::after{content:"";position:absolute;inset:0 0 auto auto;width:340px;height:100%;
+  background:radial-gradient(circle at 70% 30%,rgba(255,138,0,.14),transparent 70%);pointer-events:none}
+.hd h1{font-size:23px;font-weight:750;letter-spacing:.3px;display:flex;align-items:center;gap:11px}
+.hd h1 .dot{width:9px;height:9px;border-radius:50%;background:var(--acc);
+  box-shadow:0 0 0 4px rgba(255,138,0,.18);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 4px rgba(255,138,0,.18)}50%{box-shadow:0 0 0 8px rgba(255,138,0,.05)}}
+.hd .sub{color:var(--tx2);font-size:13px;margin-top:7px}
+.hd .sub b{color:var(--tx)}
+.tag{display:inline-block;padding:3px 10px;border-radius:999px;font-size:11.5px;font-weight:650;
+  background:rgba(61,220,151,.13);color:var(--ok);border:1px solid rgba(61,220,151,.3)}
+.tag.b{background:rgba(255,92,108,.13);color:var(--bad);border-color:rgba(255,92,108,.3)}
+
+/* kpi */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:13px;margin-bottom:18px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;
+  position:relative;overflow:hidden;transition:.18s}
+.kpi:hover{transform:translateY(-2px);border-color:#2f4d6b}
+.kpi::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--acc)}
+.kpi.k2::before{background:var(--acc2)} .kpi.k3::before{background:var(--ok)}
+.kpi.k4::before{background:var(--bad)} .kpi.k5::before{background:#b388ff} .kpi.k6::before{background:var(--warn)}
+.kpi .lb{font-size:11.5px;color:var(--tx3);text-transform:uppercase;letter-spacing:.7px;font-weight:600}
+.kpi .vl{font-size:30px;font-weight:750;line-height:1.12;margin-top:7px;letter-spacing:-.5px}
+.kpi .ex{font-size:11.5px;color:var(--tx3);margin-top:5px}
+.kpi.k2 .vl{color:var(--acc2)} .kpi.k3 .vl{color:var(--ok)}
+.kpi.k4 .vl{color:var(--bad)} .kpi.k5 .vl{color:#b388ff} .kpi.k6 .vl{color:var(--warn)}
+
+/* health bar */
+.hbar{height:7px;background:rgba(255,255,255,.055);border-radius:99px;overflow:hidden;margin-top:10px;display:flex}
+.hbar i{display:block;height:100%}
+.hbar i.o{background:linear-gradient(90deg,#3ddc97,#7ff0c4)}
+.hbar i.b{background:linear-gradient(90deg,#ff5c6c,#ff8f99)}
+.hbar i.k{background:linear-gradient(90deg,#ffc53d,#ffdd7d)}
+.hbar i.p{background:linear-gradient(90deg,#4da3ff,#7cc4ff)}
+
+/* section */
+.sec{margin-bottom:18px}
+.sec-h{display:flex;align-items:center;gap:10px;margin-bottom:12px;padding-left:2px}
+.sec-h h2{font-size:15.5px;font-weight:700;display:flex;align-items:center;gap:8px}
+.sec-h .n{display:inline-block;min-width:22px;height:22px;padding:0 7px;border-radius:7px;
+  display:grid;place-items:center;font-size:12px;font-weight:750;
+  background:rgba(61,220,151,.15);color:var(--ok)}
+.sec-h .n.b{background:rgba(255,92,108,.15);color:var(--bad)}
+.sec-h .n.k{background:rgba(255,197,61,.15);color:var(--warn)}
+.sec-h .n.p{background:rgba(77,163,255,.15);color:var(--acc2)}
+.sec-h .sub{font-size:12px;color:var(--tx3);margin-left:auto}
+
+/* profile group */
+.pg{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-bottom:13px}
+.pg-h{display:flex;align-items:center;gap:9px;padding:11px 16px;
+  border-bottom:1px solid var(--line);background:rgba(255,255,255,.02)}
+.pg-h b{font-size:13.5px;font-weight:700}
+.pg-h .role{font-size:11.5px;color:var(--tx3)}
+.pg-h .cnt{margin-left:auto;font-size:11.5px;color:var(--tx3);
+  background:rgba(255,255,255,.05);padding:2px 9px;border-radius:99px}
+.pe{font-size:14px}
+.pg-b{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:11px;padding:13px}
+.pg-b:has(>.jc:only-child){grid-template-columns:minmax(0,1fr)}
+.pg-b:has(>.jc:only-child) .jc{max-width:none}
+
+/* job card */
+.jc{background:var(--panel2);border:1px solid var(--line);border-radius:11px;padding:13px 14px;
+  border-left:3px solid var(--ok);transition:.16s;display:flex;flex-direction:column;gap:7px}
+.jc:hover{transform:translateY(-2px);border-color:#33526f;box-shadow:0 5px 18px rgba(0,0,0,.3)}
+.jc.ok{border-left-color:var(--ok)}
+.jc.run{border-left-color:var(--acc2)}
+.jc.bad{border-left-color:var(--bad);background:linear-gradient(180deg,rgba(255,92,108,.07),var(--panel2))}
+.jc.known{border-left-color:var(--warn);background:linear-gradient(180deg,rgba(255,197,61,.06),var(--panel2))}
+.jc.pending{border-left-color:#6f879e}
+
+.jtop{display:flex;align-items:center;gap:6px}
+.pname{font-size:12px;font-weight:700;letter-spacing:.2px}
+.role{font-size:10.5px;color:var(--tx3);background:rgba(255,255,255,.05);
+  padding:1.5px 7px;border-radius:99px}
+.sp{flex:1}
+.st{font-size:11px;font-weight:650;display:flex;align-items:center;gap:5px;white-space:nowrap}
+.st i{width:7px;height:7px;border-radius:50%;display:block}
+.st.ok{color:var(--ok)} .st.ok i{background:var(--ok)}
+.st.acc2{color:var(--acc2)} .st.acc2 i{background:var(--acc2)}
+.st.bad{color:var(--bad)} .st.bad i{background:var(--bad);box-shadow:0 0 0 3px rgba(255,92,108,.2)}
+.st.warn{color:var(--warn)} .st.warn i{background:var(--warn)}
+.st.muted{color:var(--tx3)} .st.muted i{background:var(--tx3)}
+
+.jname{font-size:13.5px;font-weight:650;line-height:1.35;word-break:break-word}
+.jmeta{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.jid{font-family:ui-monospace,Menlo,monospace;font-size:10.5px;color:var(--tx3)}
+.chip{display:inline-block;padding:1.5px 7px;border-radius:5px;font-size:10.5px;font-weight:600;
+  background:rgba(255,255,255,.06);color:var(--tx2);font-variant-numeric:tabular-nums}
+.chip.na{background:rgba(77,163,255,.13);color:var(--acc2)}
+.dv{display:inline-block;padding:1.5px 7px;border-radius:5px;font-size:10.5px;font-weight:600;
+  font-variant-numeric:tabular-nums}
+.dv.ok{background:rgba(61,220,151,.13);color:var(--ok)}
+.dv.muted{background:rgba(255,255,255,.06);color:var(--tx3)}
+.dv.warn{background:rgba(255,197,61,.13);color:var(--warn)}
+
+.jrow{display:flex;align-items:center;gap:7px;font-size:11.5px;flex-wrap:wrap}
+.jrow .k{color:var(--tx3);font-size:10.5px;min-width:26px}
+.jrow .v{color:var(--tx2);font-variant-numeric:tabular-nums;font-weight:600}
+
+.issue{margin-top:2px;padding:9px 10px;border-radius:8px;background:rgba(0,0,0,.26);
+  border:1px solid rgba(255,255,255,.05)}
+.ih{font-size:11.5px;color:var(--bad);font-weight:650;margin-bottom:4px}
+.jc.known .ih{color:var(--warn)}
+.jc.pending .ih{color:var(--tx2)}
+.ie{font-family:ui-monospace,Menlo,monospace;font-size:10.5px;color:var(--tx3);
+  line-height:1.6;word-break:break-word}
+
+/* footer */
+.ft{margin-top:18px;padding:16px 20px;background:var(--panel);border:1px solid var(--line);
+  border-radius:var(--r);font-size:12px;color:var(--tx3);line-height:1.8}
+.ft b{color:var(--tx2)}
+code{background:rgba(255,255,255,.07);padding:1.5px 6px;border-radius:5px;font-size:11.5px;
+  font-family:ui-monospace,Menlo,monospace;color:var(--acc)}
+@media(max-width:640px){.pg-b{grid-template-columns:1fr}}
+</style></head><body>
+<div class="wm">内部报告 · INTERNAL REPORT</div>
+<div class="wrap">
+
+<div class="hd">
+  <div>
+    <h1><span class="dot"></span>Cron Health Watchdog</h1>
+    <div class="sub">Hermes 全域定时任务巡检 · <b>2026-12-12 23:29:39</b> · 覆盖 <b>7</b> 个 profile</div>
+  </div>
+  <div style="text-align:right">
+    <span class="tag">采集正常</span>
+    <div class="sub" style="margin-top:8px">job <code>9dc2c7f887e1</code> · no_agent</div>
+  </div>
+</div>
+
+<div class="kpis">
+  <div class="kpi k2"><div class="lb">启用任务</div><div class="vl">18</div>
+    <div class="ex">5 个 agent 型 / 13 个纯脚本</div></div>
+  <div class="kpi k3"><div class="lb">健康度</div><div class="vl">94.4<small>%</small></div>
+    <div class="ex">17 个正常</div>
+    <div class="hbar">
+      <i class="o" style="width:94.4%"></i>
+      <i class="b" style="width:5.6%"></i>
+    </div></div>
+  <div class="kpi k4"><div class="lb">异常</div><div class="vl">1</div>
+    <div class="ex">需立即处理</div></div>
+  <div class="kpi k5"><div class="lb">上游阻断</div><div class="vl">0</div>
+    <div class="ex">已知故障 · 不重复唤醒</div></div>
+  <div class="kpi k6"><div class="lb">待首跑</div><div class="vl">0</div>
+    <div class="ex">未到首次触发</div></div>
+</div>
+
+<div class="sec"><div class="sec-h"><h2><span class="n b">!</span>异常任务</h2><span class="sub">需立即处理 · 1 个</span></div><div class="pg-b"><div class="jc bad"><div class="jtop"><span class="pe">🧱</span><span class="pname" style="color:#4da3ff">abuilder</span><span class="role">全栈工程</span><span class="sp"></span><span class="st bad"><i></i>异常</span></div><div class="jname">abuilder-weekly-eval</div><div class="jmeta"><span class="jid">34f00406edf5</span></div><div class="jrow"><span class="k">调度</span><span class="v">每周周日 22:00</span><span class="k">耗时</span><span class="v">0s</span></div><div class="jrow"><span class="k">产出</span><span class="chip">—</span><span class="dv muted">suppressed</span></div><div class="issue"><div class="ih">上次执行状态=failed</div><div class="ie">1), &#x27;aiconsult&#x27; (pid 804455), &#x27;amedia&#x27; (pid 1095433), &#x27;anavigator&#x27; (pid 801970), &#x27;aplanner&#x27; (pid 802434), &#x27;ascanner&#x27; (pid 802928), &#x27;asourcing&#x27; (pid 803426), &#x27;beikao&#x27; (pid 803924) still run their own gateway; fold them with `hermes gateway migrate --multiplex`)</div></div></div></div></div>
+
+<div class="sec">
+  <div class="sec-h">
+    <h2><span class="n">✓</span>按 Profile 分组</h2>
+    <span class="sub">共 17 个健康任务</span>
+  </div>
+  <div class="pg"><div class="pg-h"><span class="pe">🧱</span><b style="color:#4da3ff">abuilder</b><span class="role">全栈工程</span><span class="cnt">1 个任务</span></div><div class="pg-b"><div class="jc ok"><div class="jtop"><span class="pe">🧱</span><span class="pname" style="color:#4da3ff">abuilder</span><span class="role">全栈工程</span><span class="sp"></span><span class="st ok"><i></i>正常</span></div><div class="jname">abuilder-nightly-review</div><div class="jmeta"><span class="jid">71eefe9ec76f</span></div><div class="jrow"><span class="k">调度</span><span class="v">每天 23:30</span><span class="k">耗时</span><span class="v">22m13s</span></div><div class="jrow"><span class="k">产出</span><span class="chip">5518B</span><span class="dv ok">delivered</span></div></div></div></div><div class="pg"><div class="pg-h"><span class="pe">🔍</span><b style="color:#b388ff">aiconsult</b><span class="role">AI 顾问</span><span class="cnt">4 个任务</span></div><div class="pg-b"><div class="jc ok"><div class="jtop"><span class="pe">🔍</span><span class="pname" style="color:#b388ff">aiconsult</span><span class="role">AI 顾问</span><span class="sp"></span><span class="st ok"><i></i>正常</span></div><div class="jname">aiconsult_daily_cleanup</div><div class="jmeta"><span class="jid">8f004ed61fc1</span><span class="chip na">no_agent</span></div><div class="jrow"><span class="k">调度</span><span class="v">每天 23:45</span><span class="k">耗时</span><span class="v">1s</span></div><div class="jrow"><span class="k">产出</span><span class="chip">silent-ok</span><span class="dv muted">suppressed</span></div></div><div class="jc ok"><div class="jtop"><span class="pe">🔍</span><span class="pname" style="color:#b388ff">aiconsult</span><span class="role">AI 顾问</span><span class="sp"></span><span class="st ok"><i></i>正常</span></div><div class="jname">aihot_daily_summary</div><div class="jmeta"><span class="jid">ade27d5ae325</span><span class="chip na">no_agent</span></div><div class="jrow"><span class="k">调度</span><span class="v">每天 09:00</span><span class="k">耗时</span><span class="v">1s</span></div><div class="jrow"><span class="k">产出</span><span class="chip">silent-ok</span><span class="dv muted">suppressed</span></div></div><div class="jc ok"><div class="jtop"><span class="pe">🔍</span><span class="pname" style="color:#b388ff">aiconsult</span><span class="role">AI 顾问</span><span class="sp"></span><span class="st ok"><i></i>正常</span></div><div class="jname">global_tech_radar</div><div class="jmeta"><span class="jid">56223707bdf1</span><span class="chip na">no_agent</span></div><div class="jrow"><span class="k">调度</span><span class="v">每天 09:30</span><span class="k">耗时</span><span class="v">3s</span></div><div class="jrow"><span class="k">产出</span><span class="chip">silent-ok</span><span class="dv muted">suppressed</span></div></div><div class="jc ok"><div class="jtop"><span class="pe">🔍</span><span class="pname" style="color:#b388ff">aiconsult</span><span class="role">AI 顾问</span><span class="sp"></span><span class="st ok"><i></i>正常</span></div><div class="jname">Indie Radar 每日情报监控</div><div class="jmeta"><span class="jid">ca8334fec1ca</span><span class="chip na">no_agent</span></div><div class="jrow"><span class="k">调度</span><span class="v">每天 20:00</span><span class="k">耗时</span><span class="v">3s</span></div><div class="jrow"><span class="k">产出</span><span class="chip">silent-ok</span><span class="dv muted">suppressed</span></div></div></div></div><div class="pg"><div class="pg-h"><span class="pe">📰</span><b style="color:#ff5c6c">amedia</b><span class="role">媒体情报</span><span class="cnt">5 个任务</span></div><div class="pg-b"><div class="jc ok"><div class="jtop"><span class="pe">📰</span><span class="pname" style="color:#ff5c6c">amedia</span><span class="role">媒体情报</span><span class="sp"></span><span class="st ok"><i></i>正常</span></div><div class="jname">X爆款监测</div><div class="jmeta"><span class="jid">4ed07a69726e</span><span class="chip na">no_agent</span></div><div class="jrow"><span class="k">调度</span><span class="v">every 120m</span><span class="k">耗时</span><span class="v">11m09s</span></div><div class="jrow"><span class="k">产出</span><span class="chip">153B</span><span class="dv muted">suppressed</span></div></div><div class="jc ok"><div class="jtop"><span class="pe">📰</span><span class="pname" style="color:#ff5c6c">amedia</span><span class="role">媒体情报</span><span class="sp"></span><span class="st ok"><i></i>正常</span></div><div class="jname">X刷推雷达</div><div class="jmeta"><span class="jid">7d27d7e3ebb3</span><span class="chip na">no_agent</span></div><div class="jrow"><span class="k">调度</span><span class="v">every 80m</span><span class="k">耗时</span><span class="v">3m14s</span></div><div class="jrow"><span class="k">产出</span><span class="chip">153B</span><span class="dv muted">suppressed</span></div></div><div class="jc ok"><div class="jtop"><span class="pe">📰</span><span class="pname" style="color:#ff5c6c">amedia</span><span class="role">媒体情报</span><span class="sp"></span><span class="st ok"><i></i>正常</span></div><div class="jname">批量深读·深读结果</div><div class="jmeta"><span class="jid">a434ec5589da</span><span class="chip na">no_agent</span></div><div class="jrow"><span class="k">调度</span><span class="v">every 120m</span><span class="k">耗时</span><span class="v">17s</span></div><div class="jrow"><span class="k">产出</span><span class="chip">3151B</span><span class="dv muted">suppressed</span></div></div><div class="jc ok"><div class="jtop"><span class="pe">📰</span><span class="pname" style="color:#ff5c6c">amedia</span><span class="role">媒体情报</span><span class="sp"></span><span class="st ok"><i></i>正常</span></div><div class="jname">每日情报归档·展示卡</div><div class="jmeta"><span class="jid">428404eff886</span></div><div class="jrow"><span class="k">调度</span><span class="v">0 12,21 * * *</span><span class="k">耗时</span><span class="v">32m15s</span></div><div class="jrow"><span class="k">产出</span><span class="chip">6047B</span><span class="dv warn">not_configured</span></div></div><div class="jc ok"><div class="jtop"><span class="pe">📰</span><span class="pname" style="color:#ff5c6c">amedia</span><span class="role">媒体情报</span><span class="sp"></span><span class="st ok"><i></i>正常</span></div><div class="jname">同行爆款日报（抖音+小红书）</div><div class="jmeta"><span class="jid">b3610c02eeb7</span><span class="chip na">no_agent</span></div><div class="jrow"><span class="k">调度</span><span class="v">每天 08:00</span><span class="k">耗时</span><span class="v">7m49s</span></div><div class="jrow"><span class="k">产出</span><span class="chip">1077B</span><span class="dv muted">suppressed</span></div></div></div></div><div class="pg"><div class="pg-h"><span class="pe">🧭</span><b style="color:#3ddc97">anavigator</b><span class="role">导航巡检</span><span class="cnt">1 个任务</span></div><div class="pg-b"><div class="jc ok"><div class="jtop"><span class="pe">🧭</span><span class="pname" style="color:#3ddc97">anavigator</span><span class="role">导航巡检</span><span class="sp"></span><span class="st ok"><i></i>正常</span></div><div class="jname">daily-cleanup-23h30</div><div class="jmeta"><span class="jid">a2f60ca11cd5</span><span class="chip na">no_agent</span></div><div class="jrow"><span class="k">调度</span><span class="v">每天 23:30</span><span class="k">耗时</span><span class="v">4s</span></div><div class="jrow"><span class="k">产出</span><span class="chip">1097B</span><span class="dv ok">delivered</span></div></div></div></div><div class="pg"><div class="pg-h"><span class="pe">🗺️</span><b style="color:#ffc53d">aplanner</b><span class="role">规划</span><span class="cnt">1 个任务</span></div><div class="pg-b"><div class="jc ok"><div class="jtop"><span class="pe">🗺️</span><span class="pname" style="color:#ffc53d">aplanner</span><span class="role">规划</span><span class="sp"></span><span class="st ok"><i></i>正常</span></div><div class="jname">aplanner-daily-tmp-cleanup</div><div class="jmeta"><span class="jid">8ddb6d0cd74e</span><span class="chip na">no_agent</span></div><div class="jrow"><span class="k">调度</span><span class="v">每天 23:50</span><span class="k">耗时</span><span class="v">24m33s</span></div><div class="jrow"><span class="k">产出</span><span class="chip">9262B</span><span class="dv ok">delivered</span></div></div></div></div><div class="pg"><div class="pg-h"><span class="pe">📡</span><b style="color:#5ec8d8">ascanner</b><span class="role">资源扫描</span><span class="cnt">1 个任务</span></div><div class="pg-b"><div class="jc ok"><div class="jtop"><span class="pe">📡</span><span class="pname" style="color:#5ec8d8">ascanner</span><span class="role">资源扫描</span><span class="sp"></span><span class="st ok"><i></i>正常</span></div><div class="jname">Telegram 资源频道巡检</div><div class="jmeta"><span class="jid">483ceaa1e7cc</span></div><div class="jrow"><span class="k">调度</span><span class="v">每天 09:00</span><span class="k">耗时</span><span class="v">1m41s</span></div><div class="jrow"><span class="k">产出</span><span class="chip">6022B</span><span class="dv ok">delivered</span></div></div></div></div><div class="pg"><div class="pg-h"><span class="pe">🔍</span><b style="color:#ff8a00">asourcing</b><span class="role">外贸寻源</span><span class="cnt">4 个任务</span></div><div class="pg-b"><div class="jc ok"><div class="jtop"><span class="pe">🔍</span><span class="pname" style="color:#ff8a00">asourcing</span><span class="role">外贸寻源</span><span class="sp"></span><span class="st ok"><i></i>正常</span></div><div class="jname">GSC Daily Digest</div><div class="jmeta"><span class="jid">52b18116e270</span><span class="chip na">no_agent</span></div><div class="jrow"><span class="k">调度</span><span class="v">每天 09:30</span><span class="k">耗时</span><span class="v">10s</span></div><div class="jrow"><span class="k">产出</span><span class="chip">7295B</span><span class="dv ok">delivered</span></div></div><div class="jc ok"><div class="jtop"><span class="pe">🔍</span><span class="pname" style="color:#ff8a00">asourcing</span><span class="role">外贸寻源</span><span class="sp"></span><span class="st ok"><i></i>正常</span></div><div class="jname">Cron Health Watchdog</div><div class="jmeta"><span class="jid">9dc2c7f887e1</span><span class="chip na">no_agent</span></div><div class="jrow"><span class="k">调度</span><span class="v">0 8,13,18,23 * * *</span><span class="k">耗时</span><span class="v">2s</span></div><div class="jrow"><span class="k">产出</span><span class="chip">2365B</span><span class="dv ok">delivered</span></div></div><div class="jc ok"><div class="jtop"><span class="pe">🔍</span><span class="pname" style="color:#ff8a00">asourcing</span><span class="role">外贸寻源</span><span class="sp"></span><span class="st ok"><i></i>正常</span></div><div class="jname">Daily Sourcing Article Publisher</div><div class="jmeta"><span class="jid">b39c429deb24</span></div><div class="jrow"><span class="k">调度</span><span class="v">每天 07:30</span><span class="k">耗时</span><span class="v">65m02s</span></div><div class="jrow"><span class="k">产出</span><span class="chip">12514B</span><span class="dv ok">delivered</span></div></div><div class="jc ok"><div class="jtop"><span class="pe">🔍</span><span class="pname" style="color:#ff8a00">asourcing</span><span class="role">外贸寻源</span><span class="sp"></span><span class="st ok"><i></i>正常</span></div><div class="jname">AI Mention Radar (Weekly)</div><div class="jmeta"><span class="jid">2a4dd5aacc0b</span><span class="chip na">no_agent</span></div><div class="jrow"><span class="k">调度</span><span class="v">每周周一 09:17</span><span class="k">耗时</span><span class="v">2s</span></div><div class="jrow"><span class="k">产出</span><span class="chip">385B</span><span class="dv ok">delivered</span></div></div></div></div>
+</div>
+
+<div class="ft">
+<b>巡检口径：</b>脚本检查每个 profile 下所有 <code>enabled</code> 任务的「是否按时跑」与「产出文件是否真的有内容」。
+健康时输出为空（静默，不打扰）；只有出现异常才推送。
+<br><b>判定规则：</b>产出文件 < 1024 字节且非静默成功 → 判空跑；心跳停滞且 worker PID 已死 → 判僵死；
+下次调度超出该任务自身 cron 周期 1.5 倍 + 10 分钟 → 判调度停摆。
+<br><b>上游阻断：</b>provider 配额/可用性故障（如 HTTP 429/503）会每次 tick 重复，已记入 ledger 不重复唤醒，等上游自恢复或补 fallback 链。
+<br><b>排障入口：</b><code>cron/output/&lt;job_id&gt;/*.md</code> 看产出字节数；<code>cron/executions.db</code> 看
+<code>started_at</code> / <code>finished_at</code> / <code>delivery_outcome</code>。
+<br><b>生成时间：</b>2026-12-12 23:29:39 · job <code>9dc2c7f887e1</code> · <code>no_agent</code> 纯脚本模式
+</div>
+
+</div></body></html>
