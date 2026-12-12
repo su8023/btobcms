@@ -17,7 +17,10 @@ return [
 
     'phone' => env('WHATSAPP_NUMBER', ''),
 
-    'message' => env('WHATSAPP_MESSAGE', 'Hello! I would like to get a quote.'),
+    // 默认留空：文案走 lang/<locale>/site.php 的 whatsapp 键做 8 语本地化。
+    // 这里若写死英文，plugin_setting 在 DB 值为空时会回落到本默认值，
+    // 导致 8 个语种全部显示英文（2026-12-13 实测踩到）。
+    'message' => env('WHATSAPP_MESSAGE', ''),
 
-    'bubble' => env('WHATSAPP_BUBBLE', 'Chat on WhatsApp'),
+    'bubble' => env('WHATSAPP_BUBBLE', ''),
 ];

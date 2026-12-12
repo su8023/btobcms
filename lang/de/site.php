@@ -193,4 +193,9 @@ return [
         'prev' => 'Zurück',
         'next' => 'Weiter',
     ],
+
+    'whatsapp' => [
+        'bubble' => "Per WhatsApp chatten",
+        'message' => "Hallo! Ich möchte ein Angebot von einem chinesischen Lieferanten erhalten.",
+    ],
 ];

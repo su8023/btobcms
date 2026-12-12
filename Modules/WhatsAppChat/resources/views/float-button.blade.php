@@ -5,7 +5,26 @@
 @php
     $waEnabled = plugin_setting('whatsapp-chat', 'enabled', true);
     $waPhone = trim((string) plugin_setting('whatsapp-chat', 'phone', ''));
+    // 本地化文案优先走 lang/<locale>/site.php 的 whatsapp 键；
+    // 后台插件设置里的 bubble/message 只作为覆盖值（未配置则用本地化值）。
     $waBubble = trim((string) plugin_setting('whatsapp-chat', 'bubble', ''));
+    $waMessage = trim((string) plugin_setting('whatsapp-chat', 'message', ''));
+    // NOTE: __($key, $replace = [], $locale = null) -- the 2nd arg is a
+    // REPLACE ARRAY, not a default string. Passing a string there throws
+    // "Argument #2 ($replace) must be of type array, string given" and
+    // 500s the whole page (2026-12-13 实测踩到). Use trans() + fallback.
+    if ($waBubble === '') {
+        $waBubble = (string) trans('site.whatsapp.bubble');
+        if ($waBubble === 'site.whatsapp.bubble') {
+            $waBubble = 'Chat on WhatsApp';
+        }
+    }
+    if ($waMessage === '') {
+        $waMessage = (string) trans('site.whatsapp.message');
+        if ($waMessage === 'site.whatsapp.message') {
+            $waMessage = 'Hello! I would like to get a quote.';
+        }
+    }
     $waDelay = max(0, (int) plugin_setting('whatsapp-chat', 'delay_seconds', 0));
 @endphp
 @if($waEnabled && $waPhone !== '')
@@ -13,7 +32,7 @@
         // wa.me 要求纯数字国际号码（如 85291986504）：
         // 去掉 + 号、空格、连字符、括号——带 + 的链接在安卓 WhatsApp 上打不开会话
         $waPhoneDigits = preg_replace('/[^0-9]/', '', $waPhone);
-        $waUrl = 'https://wa.me/'.$waPhoneDigits.'?text='.urlencode((string) plugin_setting('whatsapp-chat', 'message', ''));
+        $waUrl = 'https://wa.me/'.$waPhoneDigits.'?text='.urlencode($waMessage);
         $waLabel = $waBubble !== '' ? $waBubble : 'Chat on WhatsApp';
     @endphp
     <style>
