@@ -1,24 +1,23 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
 <title>GSC Daily Digest · chinasupplier.shop</title>
-<style>
-:root{
+<style>:root{
   --bg:#0b1622; --panel:#111f2e; --panel2:#16283a; --line:#22374d;
   --tx:#e8f0f8; --tx2:#9fb4c9; --tx3:#6f879e;
   --acc:#ff8a00; --acc2:#4da3ff; --ok:#3ddc97; --warn:#ffc53d; --bad:#ff5c6c;
   --r:14px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:linear-gradient(160deg,#0b1622 0%,#0e1c2b 55%,#0b1622 100%);position:relative;
+body{background:linear-gradient(160deg,#0b1622 0%,#0e1c2b 55%,#0b1622 100%);
   color:var(--tx);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
-  -webkit-font-smoothing:antialiased;padding:28px 20px 60px;line-height:1.5}
+  -webkit-font-smoothing:antialiased;padding:28px 20px 60px;line-height:1.5;position:relative}
 .wrap{max-width:1180px;margin:0 auto;position:relative;z-index:1}
 .wm{position:fixed;inset:0;pointer-events:none;z-index:0;display:grid;place-items:center;
   font-size:78px;font-weight:800;color:rgba(255,255,255,.017);letter-spacing:14px;
   transform:rotate(-22deg);user-select:none}
 
-/* header */
 .hd{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;
   padding:22px 26px;background:linear-gradient(135deg,var(--panel) 0%,var(--panel2) 100%);
   border:1px solid var(--line);border-radius:var(--r);margin-bottom:18px;
@@ -35,7 +34,6 @@ body{background:linear-gradient(160deg,#0b1622 0%,#0e1c2b 55%,#0b1622 100%);posi
   background:rgba(61,220,151,.13);color:var(--ok);border:1px solid rgba(61,220,151,.3)}
 .tag.w{background:rgba(255,197,61,.13);color:var(--warn);border-color:rgba(255,197,61,.3)}
 
-/* kpi */
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:13px;margin-bottom:18px}
 .kpi{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;
   position:relative;overflow:hidden;transition:.18s}
@@ -50,7 +48,6 @@ body{background:linear-gradient(160deg,#0b1622 0%,#0e1c2b 55%,#0b1622 100%);posi
 .kpi .vl.o{color:var(--acc)} .kpi.k2 .vl{color:var(--acc2)} .kpi.k3 .vl{color:var(--ok)}
 .kpi.k4 .vl{color:var(--warn)} .kpi.k5 .vl{color:#b388ff} .kpi.k6 .vl{color:#5ec8d8}
 
-/* grid */
 .g{display:grid;gap:15px;margin-bottom:15px}
 .g2{grid-template-columns:1.15fr .85fr} .g2b{grid-template-columns:1fr 1fr}
 @media(max-width:900px){.g2,.g2b{grid-template-columns:1fr}}
@@ -59,13 +56,11 @@ body{background:linear-gradient(160deg,#0b1622 0%,#0e1c2b 55%,#0b1622 100%);posi
 .card .hd2{display:flex;align-items:center;justify-content:space-between;gap:12px;
   padding:14px 18px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.018)}
 .card .hd2 h2{font-size:14.5px;font-weight:680;display:flex;align-items:center;gap:8px}
-.card .body>table{flex:0 0 auto}
 .card .hd2 h2 .ic{width:24px;height:24px;border-radius:7px;background:rgba(255,138,0,.15);
   display:grid;place-items:center;font-size:13px}
 .card .hd2 .note{font-size:11.5px;color:var(--tx3)}
 .body{padding:16px 18px;flex:1}
 
-/* table */
 table{width:100%;border-collapse:collapse;font-size:13px}
 th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.6px;color:var(--tx3);
   font-weight:650;padding:0 10px 9px;border-bottom:1px solid var(--line)}
@@ -82,14 +77,12 @@ tbody tr:hover{background:rgba(255,255,255,.028)}
 .q{font-size:12.5px;color:var(--tx);max-width:330px}
 .barcell{width:120px}
 
-/* bar */
 .bar{height:6px;background:rgba(255,255,255,.055);border-radius:99px;overflow:hidden;margin-top:6px}
 .bar i{display:block;height:100%;border-radius:99px}
 .bar i.c1{background:linear-gradient(90deg,#ff8a00,#ffb347)}
 .bar i.c2{background:linear-gradient(90deg,#4da3ff,#7cc4ff)}
 .bar i.c3{background:linear-gradient(90deg,#3ddc97,#7ff0c4)}
 
-/* badges */
 .b{display:inline-block;padding:2px 8px;border-radius:6px;font-size:11.5px;font-weight:700;
   font-variant-numeric:tabular-nums}
 .b1{background:rgba(61,220,151,.15);color:var(--ok)}
@@ -98,7 +91,6 @@ tbody tr:hover{background:rgba(255,255,255,.028)}
 .b4{background:rgba(255,92,108,.15);color:var(--bad)}
 .b0{background:rgba(255,255,255,.06);color:var(--tx3)}
 
-/* day chart */
 .chart{display:flex;align-items:flex-end;gap:14px;height:250px;padding-top:10px}
 .dcol{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px}
 .dbar{width:100%;max-width:66px;background:rgba(255,255,255,.05);border-radius:7px 7px 0 0;
@@ -109,7 +101,6 @@ tbody tr:hover{background:rgba(255,255,255,.028)}
 .dval{font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
 .dlab{font-size:11px;color:var(--tx3);font-variant-numeric:tabular-nums}
 
-/* insight */
 .ins{display:flex;flex-direction:column;gap:10px}
 .insitem{display:flex;gap:11px;padding:11px 13px;background:rgba(255,255,255,.028);
   border-radius:10px;border-left:3px solid var(--acc2)}
@@ -125,12 +116,14 @@ tbody tr:hover{background:rgba(255,255,255,.028)}
 .ft b{color:var(--tx2)}
 code{background:rgba(255,255,255,.07);padding:1.5px 6px;border-radius:5px;font-size:11.5px;
   font-family:ui-monospace,Menlo,monospace;color:var(--acc)}
-</style></head><body><div class="wm">内部报告 · INTERNAL REPORT</div><div class="wrap">
+</style></head><body>
+<div class="wm">内部报告 · INTERNAL REPORT</div>
+<div class="wrap">
 
 <div class="hd">
   <div>
     <h1><span class="dot"></span>GSC Daily Digest</h1>
-    <div class="sub">chinasupplier.shop · 搜索表现日报 · 区间 <b>2026-11-02</b> · 抓取于 <b>2026-12-12 09:30</b></div>
+    <div class="sub">chinasupplier.shop · 搜索表现日报 · 区间 <b>2026-11-02</b> · 抓取于 <b></b></div>
   </div>
   <div style="text-align:right">
     <span class="tag">采集正常 RC=0</span>
@@ -140,7 +133,7 @@ code{background:rgba(255,255,255,.07);padding:1.5px 6px;border-radius:5px;font-s
 
 <div class="kpis">
   <div class="kpi k3"><div class="lb">总展现</div><div class="vl">483</div>
-    <div class="ex">全站 37 天累计</div></div>
+    <div class="ex">全站累计</div></div>
   <div class="kpi k2"><div class="lb">总点击</div><div class="vl">2</div>
     <div class="ex">CTR 0.41%</div></div>
   <div class="kpi k4"><div class="lb">平均排名</div><div class="vl">57.5</div>
@@ -148,53 +141,36 @@ code{background:rgba(255,255,255,.07);padding:1.5px 6px;border-radius:5px;font-s
   <div class="kpi k6"><div class="lb">库表行数</div><div class="vl">284</div>
     <div class="ex">本次拉取 110 行</div></div>
   <div class="kpi k5"><div class="lb">点击页面</div><div class="vl">1</div>
-    <div class="ex">/de 德语首页</div></div>
+    <div class="ex">/de</div></div>
   <div class="kpi"><div class="lb">覆盖国家</div><div class="vl">14</div>
-    <div class="ex">德国占 60% 展现</div></div>
+    <div class="ex">德国占 18% 展现</div></div>
 </div>
 
 <div class="g g2">
   <div class="card">
     <div class="hd2"><h2><span class="ic">📈</span>每日展现趋势</h2>
       <span class="note">绿柱 = 当日有点击</span></div>
-    <div class="body"><div class="chart"><div class="dcol"><div class="dbar" style="height:41px"><i class=""></i></div><div class="dval">25</div><div class="dlab">12-06</div></div><div class="dcol"><div class="dbar" style="height:58px"><i class=""></i></div><div class="dval">35</div><div class="dlab">12-07</div></div><div class="dcol"><div class="dbar" style="height:20px"><i class="c1"></i></div><div class="dval">12</div><div class="dlab">12-08</div></div><div class="dcol"><div class="dbar" style="height:18px"><i class=""></i></div><div class="dval">11</div><div class="dlab">12-09</div></div></div></div>
+    <div class="body"><div class="chart"><div class="dcol"><div class="dbar" style="height:143px"><i class=""></i></div><div class="dval">25</div><div class="dlab">12-06</div></div><div class="dcol"><div class="dbar" style="height:200px"><i class=""></i></div><div class="dval">35</div><div class="dlab">12-07</div></div><div class="dcol"><div class="dbar" style="height:69px"><i class="c1"></i></div><div class="dval">12</div><div class="dlab">12-08</div></div><div class="dcol"><div class="dbar" style="height:63px"><i class=""></i></div><div class="dval">11</div><div class="dlab">12-09</div></div></div></div>
   </div>
   <div class="card">
     <div class="hd2"><h2><span class="ic">💡</span>数据解读</h2>
       <span class="note">可执行结论</span></div>
-    <div class="body"><div class="ins">
-      <div class="insitem g"><div class="num">1</div><div class="tx2">
-        <b>德语站是唯一已转化语种</b>——<code>/de</code> 拿到唯一一次点击（品牌词
-        <code>chinasupplier</code>，排名 #3），德国 86 次展现占全站 61%。</div></div>
-      <div class="insitem w"><div class="num">2</div><div class="tx2">
-        <b>德语核心词卡在 76~94 位</b>——<code>chinesische lieferanten</code> /
-        <code>lieferantensuche china</code> 持续 80+ 名，高展现 0 点击，是最大漏点。</div></div>
-      <div class="insitem"><div class="num">3</div><div class="tx2">
-        <b>西语已有位置</b>——<code>/es/blog/ningbo-yantian-ports</code> 排名
-        <b>#1</b>，<code>/es/blog</code> 排名 #5，ES 站点展现 8 次已进前 10。</div></div>
-      <div class="insitem"><div class="num">4</div><div class="tx2">
-        <b>产品页与长尾页有排名无点击</b>——太阳能路灯 #9、口红 #2、能量成本 #2、
-        医疗美容面罩 #92，多数已在前 3 位但 CTR 为 0。</div></div>
-      <div class="insitem r"><div class="num">5</div><div class="tx2">
-        <b>分页页在浪费权重</b>——<code>/es/blog?page=3</code>、<code>/blog?page=4</code>、
-        <code>/es/blog?page=4</code> 合计 60 次展现，已加 <code>noindex</code>，
-        但仍需确认 GSC 已停止抓取。</div></div>
-    </div></div>
+    <div class="body"><div class="ins"><div class="insitem g"><div class="num">1</div><div class="tx2"><b>德语站是当前主力语种</b>——<code>/de</code> 拿到 1 次点击，德国 86 次展现占全站 18%，是唯一已产生转化的语种。</div></div><div class="insitem w"><div class="num">2</div><div class="tx2"><b>高展现 0 点击词仍在 50 名外</b>——<code>lieferantensuche china</code> 等 5 个词平均排名 76~94 位，有展现无点击，是当前最大漏点。</div></div><div class="insitem "><div class="num">3</div><div class="tx2"><b>已有前 10 排名的词</b>——3 个查询词已进入前 10，如 <code>chinasupplier</code>（#3），优先做标题与描述优化抢点击。</div></div></div></div>
   </div>
 </div>
 
 <div class="g g2b">
   <div class="card">
     <div class="hd2"><h2><span class="ic">🌍</span>国家分布</h2>
-      <span class="note">14 国 · 德国主导</span></div>
+      <span class="note">按展现排序</span></div>
     <div class="body"><table>
       <thead><tr><th>国家</th><th class="num">展现</th><th class="num">点击</th>
         <th class="barcell"></th><th class="num">CTR</th></tr></thead>
-      <tbody><tr><td class="co"><span class="fl">🇩🇪</span>德国</td><td class="num">86</td><td class="num">1</td><td class="barcell"><div class="bar"><i class="c1" style="width:100.0%"></i></div></td><td class="num"><span class="b b1">1.16%</span></td></tr><tr><td class="co"><span class="fl">🇺🇸</span>美国</td><td class="num">22</td><td class="num">0</td><td class="barcell"><div class="bar"><i class="c1" style="width:25.6%"></i></div></td><td class="num"><span class="b b1">0.00%</span></td></tr><tr><td class="co"><span class="fl">🇫🇷</span>法国</td><td class="num">7</td><td class="num">0</td><td class="barcell"><div class="bar"><i class="c1" style="width:8.1%"></i></div></td><td class="num"><span class="b b1">0.00%</span></td></tr><tr><td class="co"><span class="fl">🇮🇹</span>意大利</td><td class="num">6</td><td class="num">0</td><td class="barcell"><div class="bar"><i class="c1" style="width:7.0%"></i></div></td><td class="num"><span class="b b1">0.00%</span></td></tr><tr><td class="co"><span class="fl">🇧🇷</span>巴西</td><td class="num">4</td><td class="num">0</td><td class="barcell"><div class="bar"><i class="c1" style="width:4.7%"></i></div></td><td class="num"><span class="b b1">0.00%</span></td></tr><tr><td class="co"><span class="fl">🇪🇸</span>西班牙</td><td class="num">4</td><td class="num">0</td><td class="barcell"><div class="bar"><i class="c1" style="width:4.7%"></i></div></td><td class="num"><span class="b b1">0.00%</span></td></tr><tr><td class="co"><span class="fl">🇨🇭</span>瑞士</td><td class="num">3</td><td class="num">0</td><td class="barcell"><div class="bar"><i class="c1" style="width:3.5%"></i></div></td><td class="num"><span class="b b1">0.00%</span></td></tr><tr><td class="co"><span class="fl">🇦🇹</span>奥地利</td><td class="num">1</td><td class="num">0</td><td class="barcell"><div class="bar"><i class="c1" style="width:1.5%"></i></div></td><td class="num"><span class="b b1">0.00%</span></td></tr><tr><td class="co"><span class="fl">🇬🇧</span>英国</td><td class="num">1</td><td class="num">0</td><td class="barcell"><div class="bar"><i class="c1" style="width:1.5%"></i></div></td><td class="num"><span class="b b1">0.00%</span></td></tr><tr><td class="co"><span class="fl">🇻🇳</span>越南</td><td class="num">1</td><td class="num">0</td><td class="barcell"><div class="bar"><i class="c1" style="width:1.5%"></i></div></td><td class="num"><span class="b b1">0.00%</span></td></tr><tr><td class="co"><span class="fl">🇰🇭</span>柬埔寨</td><td class="num">1</td><td class="num">0</td><td class="barcell"><div class="bar"><i class="c1" style="width:1.5%"></i></div></td><td class="num"><span class="b b1">0.00%</span></td></tr><tr><td class="co"><span class="fl">🇲🇽</span>墨西哥</td><td class="num">1</td><td class="num">0</td><td class="barcell"><div class="bar"><i class="c1" style="width:1.5%"></i></div></td><td class="num"><span class="b b1">0.00%</span></td></tr><tr><td class="co"><span class="fl">🇭🇷</span>克罗地亚</td><td class="num">1</td><td class="num">0</td><td class="barcell"><div class="bar"><i class="c1" style="width:1.5%"></i></div></td><td class="num"><span class="b b1">0.00%</span></td></tr><tr><td class="co"><span class="fl">🇨🇦</span>加拿大</td><td class="num">1</td><td class="num">0</td><td class="barcell"><div class="bar"><i class="c1" style="width:1.5%"></i></div></td><td class="num"><span class="b b1">0.00%</span></td></tr></tbody></table></div>
+      <tbody><tr><td class="co"><span class="fl">🇩🇪</span>德国</td><td class="num">86</td><td class="num">1</td><td class="barcell"><div class="bar"><i class="c1" style="width:100.0%"></i></div></td><td class="num"><span class="b b1">1.16%</span></td></tr><tr><td class="co"><span class="fl">🇺🇸</span>美国</td><td class="num">22</td><td class="num">0</td><td class="barcell"><div class="bar"><i class="c1" style="width:25.6%"></i></div></td><td class="num"><span class="b b1">0.00%</span></td></tr><tr><td class="co"><span class="fl">🇫🇷</span>法国</td><td class="num">7</td><td class="num">0</td><td class="barcell"><div class="bar"><i class="c1" style="width:8.1%"></i></div></td><td class="num"><span class="b b1">0.00%</span></td></tr><tr><td class="co"><span class="fl">🇮🇹</span>意大利</td><td class="num">6</td><td class="num">0</td><td class="barcell"><div class="bar"><i class="c1" style="width:7.0%"></i></div></td><td class="num"><span class="b b1">0.00%</span></td></tr><tr><td class="co"><span class="fl">🇧🇷</span>巴西</td><td class="num">4</td><td class="num">0</td><td class="barcell"><div class="bar"><i class="c1" style="width:4.7%"></i></div></td><td class="num"><span class="b b1">0.00%</span></td></tr><tr><td class="co"><span class="fl">🇪🇸</span>西班牙</td><td class="num">4</td><td class="num">0</td><td class="barcell"><div class="bar"><i class="c1" style="width:4.7%"></i></div></td><td class="num"><span class="b b1">0.00%</span></td></tr><tr><td class="co"><span class="fl">🇨🇭</span>瑞士</td><td class="num">3</td><td class="num">0</td><td class="barcell"><div class="bar"><i class="c1" style="width:3.5%"></i></div></td><td class="num"><span class="b b1">0.00%</span></td></tr><tr><td class="co"><span class="fl">🇦🇹</span>奥地利</td><td class="num">1</td><td class="num">0</td><td class="barcell"><div class="bar"><i class="c1" style="width:1.5%"></i></div></td><td class="num"><span class="b b1">0.00%</span></td></tr><tr><td class="co"><span class="fl">🇬🇧</span>英国</td><td class="num">1</td><td class="num">0</td><td class="barcell"><div class="bar"><i class="c1" style="width:1.5%"></i></div></td><td class="num"><span class="b b1">0.00%</span></td></tr><tr><td class="co"><span class="fl">🇳🇻</span>越南</td><td class="num">1</td><td class="num">0</td><td class="barcell"><div class="bar"><i class="c1" style="width:1.5%"></i></div></td><td class="num"><span class="b b1">0.00%</span></td></tr><tr><td class="co"><span class="fl">🇰🇭</span>柬埔寨</td><td class="num">1</td><td class="num">0</td><td class="barcell"><div class="bar"><i class="c1" style="width:1.5%"></i></div></td><td class="num"><span class="b b1">0.00%</span></td></tr><tr><td class="co"><span class="fl">🇲🇽</span>墨西哥</td><td class="num">1</td><td class="num">0</td><td class="barcell"><div class="bar"><i class="c1" style="width:1.5%"></i></div></td><td class="num"><span class="b b1">0.00%</span></td></tr><tr><td class="co"><span class="fl">🇭🇷</span>克罗地亚</td><td class="num">1</td><td class="num">0</td><td class="barcell"><div class="bar"><i class="c1" style="width:1.5%"></i></div></td><td class="num"><span class="b b1">0.00%</span></td></tr><tr><td class="co"><span class="fl">🇨🇦</span>加拿大</td><td class="num">1</td><td class="num">0</td><td class="barcell"><div class="bar"><i class="c1" style="width:1.5%"></i></div></td><td class="num"><span class="b b1">0.00%</span></td></tr></tbody></table></div>
   </div>
   <div class="card">
     <div class="hd2"><h2><span class="ic">🌐</span>语种分布</h2>
-      <span class="note">8 语已上线 · 6 语有展现</span></div>
+      <span class="note">8 语已上线</span></div>
     <div class="body"><table>
       <thead><tr><th>语种</th><th class="num">展现</th><th class="num">点击</th>
         <th class="barcell"></th><th class="num">页面数</th></tr></thead>
@@ -205,7 +181,7 @@ code{background:rgba(255,255,255,.07);padding:1.5px 6px;border-radius:5px;font-s
 <div class="g g2b">
   <div class="card">
     <div class="hd2"><h2><span class="ic">🔍</span>搜索词明细</h2>
-      <span class="note">15 个词 · 含匿名查询</span></div>
+      <span class="note">含匿名查询</span></div>
     <div class="body"><table>
       <thead><tr><th>查询词</th><th>国家</th><th class="num">展现</th><th class="num">点击</th>
         <th class="barcell"></th><th class="num">排名</th><th>落地页</th></tr></thead>
@@ -213,7 +189,7 @@ code{background:rgba(255,255,255,.07);padding:1.5px 6px;border-radius:5px;font-s
   </div>
   <div class="card">
     <div class="hd2"><h2><span class="ic">📄</span>页面表现</h2>
-      <span class="note">Top 15 · 按展现</span></div>
+      <span class="note">按展现排序</span></div>
     <div class="body"><table>
       <thead><tr><th>页面</th><th class="num">展现</th><th class="num">点击</th>
         <th class="num">平均排名</th></tr></thead>
@@ -236,10 +212,10 @@ code{background:rgba(255,255,255,.07);padding:1.5px 6px;border-radius:5px;font-s
 <b>数据口径说明：</b>数据源 GSC Search Analytics API（<code>gsc_daily</code> 表 + 实时 API 双通道）。
 区间 <code>2026-11-02</code>，总行数 <code>284</code>，展现 <code>483</code>，点击 <code>2</code>。
 「匿名查询」是 Google 对低频长尾词的隐私过滤，<b>不是数据丢失</b>。
-<br><b>数据延迟：</b>Google 官方延迟 48~72 小时，最新数据到 <code>2026-12-09</code> 属正常范围。
+<br><b>数据延迟：</b>Google 官方延迟 48~72 小时，最新数据停在 <code>2026-11-02</code> 属正常范围。
 <br><b>口径提醒：</b>sitemap API 的 <code>indexed</code> 字段不是真实收录数，真实收录以 Search Console 后台
 「网页索引编制 → 概览」为准。
-<br><b>生成时间：</b>2026-12-12 09:30:37 · job <code>52b18116e270</code> · <code>no_agent</code> 模式 · 采集 RC=0
+<br><b>生成时间：</b> · job <code>52b18116e270</code> · <code>no_agent</code> 模式 · 采集 RC=0
 </div>
 
 </div></body></html>
