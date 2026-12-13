@@ -1,12 +1,14 @@
 @php($isBasket = ($source ?? '') === 'basket')
 <form class="inquiry-form" data-inquiry-form data-source="{{ $source ?? 'form' }}"
       @if($isBasket) data-basket-form @endif
-      action="{{ route('api.inquiries.store') }}" method="post">
+      action="{{ route('api.inquiries.store') }}" method="post"
+      aria-label="{{ __('site.form.heading') }}">
     <p class="form-note">{{ __('site.form.required_note') }}</p>
 
     {{-- honeypot 防垃圾 --}}
     <div class="hp-field" aria-hidden="true">
-        <label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+        <label for="if-website">Website</label>
+        <input id="if-website" type="text" name="website" tabindex="-1" autocomplete="off">
     </div>
 
     @if(!empty($product))
@@ -42,7 +44,7 @@
                   placeholder="@if(!empty($industryName)){{ __('industries.form_intro', ['name' => $industryName]) }}@else{{ __('site.form.message_ph') }}@endif">{{ old('message') }}</textarea>
     </div>
 
-    <button type="submit" class="btn btn-primary btn-lg">{{ __('site.form.submit') }}</button>
+    <button type="submit" name="submit" value="send" class="btn btn-primary btn-lg">{{ __('site.form.submit') }}</button>
 
     <p class="form-reassure">{{ __('site.form.reassure') }}</p>
 

@@ -3,7 +3,8 @@
 return [
 
     // 站点品牌名（按语种本地化）。site_name() 优先读这里，缺失时回退 settings 的全局 site.name。
-    'name' => 'Fournisseur chinois',
+    'name' => "ChinaSupplier",
+    'entity_full' => "ChinaSupplier — agent d'achats en Chine",
     'brand_slogan' => 'L\u2019approvisionnement direct de tout produit auprès des meilleures usines de Chine',
 
     'nav' => [
@@ -47,7 +48,7 @@ return [
     'home' => [
         'hero_title' => 'Approvisionnement direct de tout produit auprès d\u2019usines vérifiées en Chine',
         'hero_title_html' => 'Approvisionnement direct de tout produit <em>auprès d\u2019usines vérifiées en Chine</em>',
-        'hero_sub' => 'Des biens de consommation aux machines industrielles. Nous identifions les bons fournisseurs, inspectons et négocions des prix directs usine auprès des principaux pôles industriels chinois, en 48 heures.',
+        'hero_sub' => "Des biens de consommation aux machines industrielles. Nous identifions le fournisseur chinois adapté à votre produit, inspectons la marchandise et négocions des prix directs usine dans les principaux pôles industriels chinois en 48 heures.",
         'form_card_title' => 'Demandez une mise en relation usine (devis sous 48 h)',
         'search_ph' => 'Rechercher des produits, ex. « écouteurs », « boîtes d’emballage »…',
         'search_btn' => 'Rechercher',
@@ -58,7 +59,7 @@ return [
         'blog_eyebrow' => 'Base de connaissances',
         'why_eyebrow' => 'Pourquoi les acheteurs nous choisissent',
         'why_us' => 'Vos yeux et vos mains de confiance sur le terrain',
-        'why_sub' => 'Accès direct à plus de 100 pôles industriels chinois, avec vérification rigoureuse, transparence des prix et inspection qualité avant expédition.',
+        'why_sub' => "Accès direct à plus de 100 fournisseurs chinois vérifiés dans les principaux pôles industriels, avec audits rigoureux, prix transparents et contrôle qualité avant expédition.",
         'latest_products' => 'Derniers produits',
         'latest_posts' => 'Derniers guides d\u2019achat',
         'view_all' => 'Voir tout',
@@ -154,6 +155,8 @@ return [
     ],
 
     'form' => [
+
+        'heading' => "Demander un devis",
         'name' => 'Votre nom',
         'email' => 'Adresse e-mail',
         'phone' => 'Téléphone / WhatsApp',

@@ -3,7 +3,8 @@
 return [
 
     // 站点品牌名（按语种本地化）。site_name() 优先读这里，缺失时回退 settings 的全局 site.name。
-    'name' => 'Proveedor chino',
+    'name' => "ChinaSupplier",
+    'entity_full' => "ChinaSupplier — Agente de compras en China",
     'brand_slogan' => 'Abastecimiento directo de cualquier producto desde las mejores fábricas de China',
 
     'nav' => [
@@ -47,7 +48,7 @@ return [
     'home' => [
         'hero_title' => 'Abastezca cualquier producto directamente de fábricas verificadas en China',
         'hero_title_html' => 'Abastezca cualquier producto directamente <em>de fábricas verificadas en China</em>',
-        'hero_sub' => 'Desde bienes de consumo hasta maquinaria industrial. Nos encargamos de la búsqueda, la inspección y la negociación de precios directos de fábrica en los principales clusters manufactureros de China, en 48 horas.',
+        'hero_sub' => "Desde bienes de consumo hasta maquinaria industrial. Localizamos el proveedor chino adecuado para su producto, inspeccionamos la mercancía y negociamos precios directos de fábrica en los principales clústeres industriales de China en 48 horas.",
         'form_card_title' => 'Solicite una coincidencia de fábrica (cotización en 48 h)',
         'results_for' => 'Resultados de búsqueda para',
 
@@ -62,7 +63,7 @@ return [
         'blog_eyebrow' => 'Centro de conocimiento',
         'why_eyebrow' => 'Por qué eligen compradores',
         'why_us' => 'Sus ojos y manos de confianza en la planta',
-        'why_sub' => 'Acceso directo a más de 100 clusters manufactureros chinos con verificación estricta, transparencia de precios e inspección de calidad previa al embarque.',
+        'why_sub' => "Acceso directo a más de 100 proveedores chinos verificados en los principales clústeres industriales, con auditorías estrictas, precios transparentes y control de calidad antes del envío.",
         'latest_products' => 'Últimos productos',
         'latest_posts' => 'Últimas guías de compra',
         'view_all' => 'Ver todo',
@@ -167,6 +168,8 @@ return [
     ],
 
     'form' => [
+
+        'heading' => "Solicitar una cotización",
         'name' => 'Nombre',
         'email' => 'Correo electrónico',
         'phone' => 'Teléfono / WhatsApp',

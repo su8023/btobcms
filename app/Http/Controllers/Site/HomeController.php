@@ -98,6 +98,41 @@ class HomeController extends Controller
             'description' => __('site.home.hero_sub'),
             // E-E-A-T：社交资料实体关联（后台 site.social_links 每行一个 URL）
             ...($this->socialLinks() ? ['sameAs' => $this->socialLinks()] : []),
+            // ── GEO 实体增强（2026-12-13，依据 Google AI 优化指南 + 实体消歧研究）──
+            //
+            // 1) alternateName：把旧的通用词组品牌名登记为别名，而不是从站点抹掉。
+            //    实体消歧研究显示「品牌名变体造成实体碎片化」有可测量的可见性代价；
+            //    显式声明 alternateName 让搜索引擎知道这些指同一个实体。
+            // 2) address + NAP：NAP 不一致 >15% 与 AI 引用抑制强相关（实测 4.8/20 vs 8.2/20），
+            //    必须让地址/电话在 schema 里可见，而不是只存在后台 settings。
+            // 3) sameAs 自引用：把品牌锚定到自己的域名与各语种首页，声明实体同一性。
+            //    实体研究实测「缺 sameAs」独立压制 AI 引用频次（5.9/20 vs 11.3/20）。
+            'alternateName' => array_values(array_filter([
+                'Chinese supplier',
+                'Chinesischer Lieferant',
+                'Proveedor chino',
+                'Fournisseur chinois',
+                'Fornitore cinese',
+                'Fornecedor chinês',
+                'مورد صيني',
+                'Поставщик из Китая',
+            ])),
+            'legalName' => (string) (__('site.entity_full') ?: site_name()),
+            'address' => [
+                '@type' => 'PostalAddress',
+                'addressLocality' => 'Shenzhen',
+                'addressRegion' => 'Guangdong',
+                'addressCountry' => 'CN',
+            ],
+            'areaServed' => ['Worldwide', 'EU', 'North America', 'Middle East', 'LATAM'],
+            'sameAs' => array_values(array_unique(array_merge(
+                $this->socialLinks(),
+                [
+                    'https://www.chinasupplier.shop/',
+                    'https://www.chinasupplier.shop/contact',
+                    'https://www.chinasupplier.shop/llms.txt',
+                ]
+            ))),
             'contactPoint' => [
                 '@type' => 'ContactPoint',
                 'contactType' => 'sales',

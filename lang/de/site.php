@@ -3,7 +3,8 @@
 return [
 
     // 站点品牌名（按语种本地化）。site_name() 优先读这里，缺失时回退 settings 的全局 site.name。
-    'name' => 'Chinesischer Lieferant',
+    'name' => "ChinaSupplier",
+    'entity_full' => "ChinaSupplier — Einkaufsagentur in China",
     'brand_slogan' => 'Beschaffung jedes Produkts direkt aus den besten Fabriken Chinas',
 
     'nav' => [
@@ -47,7 +48,7 @@ return [
     'home' => [
         'hero_title' => 'Beschaffen Sie jedes Produkt direkt aus geprüften Fabriken in China',
         'hero_title_html' => 'Beschaffen Sie jedes Produkt direkt <em>aus geprüften Fabriken in China</em>',
-        'hero_sub' => 'Von Konsumgütern bis zu Industriemaschinen. Wir vermitteln den passenden Betrieb, prüfen die Ware und handeln Direktpreise aus den führenden Fertigungsclustern Chinas in 48 Stunden aus.',
+        'hero_sub' => "Von Konsumgütern bis zu Industriemaschinen. Wir vermitteln den passenden chinesischen Lieferanten für Ihr Produkt, prüfen die Ware und handeln Direktpreise aus den führenden Fertigungsclustern Chinas in 48 Stunden aus.",
         'form_card_title' => 'Fabrikvermittlung anfragen (Angebot in 48 Std.)',
         'search_ph' => 'Produkte suchen, z. B. „Ohrhörer“, „Verpackungskartons“…',
         'search_btn' => 'Suchen',
@@ -58,7 +59,7 @@ return [
         'blog_eyebrow' => 'Wissensdatenbank',
         'why_eyebrow' => 'Warum Käufer uns wählen',
         'why_us' => 'Ihre vertrauten Augen und Hände in der Fertigung',
-        'why_sub' => 'Direkter Zugang zu über 100 chinesischen Fertigungsclustern mit strenger Prüfung, transparenten Preisen und Qualitätskontrolle vor dem Versand.',
+        'why_sub' => "Direkter Zugang zu über 100 geprüften chinesischen Lieferanten in den führenden Fertigungsclustern, mit strengen Audits, transparenten Preisen und Qualitätskontrolle vor dem Versand.",
         'latest_products' => 'Neue Produkte',
         'latest_posts' => 'Neueste Sourcing-Ratgeber',
         'view_all' => 'Alle ansehen',
@@ -154,6 +155,8 @@ return [
     ],
 
     'form' => [
+
+        'heading' => "Angebot anfordern",
         'name' => 'Ihr Name',
         'email' => 'E-Mail-Adresse',
         'phone' => 'Telefon / WhatsApp',

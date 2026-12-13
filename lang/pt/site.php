@@ -3,7 +3,8 @@
 return [
 
     // 站点品牌名（按语种本地化）。site_name() 优先读这里，缺失时回退 settings 的全局 site.name。
-    'name' => 'Fornecedor chinês',
+    'name' => "ChinaSupplier",
+    'entity_full' => "ChinaSupplier — agente de compras na China",
     'brand_slogan' => 'Abastecimento de qualquer produto direto das melhores fábricas da China',
 
     'nav' => [
@@ -47,7 +48,7 @@ return [
     'home' => [
         'hero_title' => 'Abasteça qualquer produto diretamente de fábricas verificadas na China',
         'hero_title_html' => 'Abasteça qualquer produto diretamente <em>de fábricas verificadas na China</em>',
-        'hero_sub' => 'De bens de consumo a máquinas industriais. Fazemos a seleção de fábricas, inspecionamos e negociamos preços diretos de fábrica nos principais polos industriais da China em 48 horas.',
+        'hero_sub' => "De bens de consumo a máquinas industriais. Localizamos o fornecedor chinês certo para o seu produto, inspecionamos a mercadoria e negociamos preços diretos de fábrica nos principais polos industriais da China em 48 horas.",
         'form_card_title' => 'Solicite um match de fábrica (orçamento em 48 h)',
         'search_ph' => 'Pesquisar produtos, ex. «fones de ouvido», «caixas de embalagem»…',
         'search_btn' => 'Pesquisar',
@@ -58,7 +59,7 @@ return [
         'blog_eyebrow' => 'Central de conhecimento',
         'why_eyebrow' => 'Por que compradores nos escolhem',
         'why_us' => 'Seus olhos e mãos de confiança no chão de fábrica',
-        'why_sub' => 'Acesso direto a mais de 100 polos industriais chineses com verificação rigorosa, transparência de preços e inspeção de qualidade pré-embarque.',
+        'why_sub' => "Acesso direto a mais de 100 fornecedores chineses verificados nos principais polos industriais, com auditorias rigorosas, preços transparentes e controlo de qualidade antes do embarque.",
         'latest_products' => 'Últimos produtos',
         'latest_posts' => 'Últimos guias de compra',
         'view_all' => 'Ver tudo',
@@ -154,6 +155,8 @@ return [
     ],
 
     'form' => [
+
+        'heading' => "Solicitar uma cotação",
         'name' => 'Seu nome',
         'email' => 'Endereço de e-mail',
         'phone' => 'Telefone / WhatsApp',

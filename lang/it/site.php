@@ -3,7 +3,8 @@
 return [
 
     // 站点品牌名（按语种本地化）。site_name() 优先读这里，缺失时回退 settings 的全局 site.name。
-    'name' => 'Fornitore cinese',
+    'name' => "ChinaSupplier",
+    'entity_full' => "ChinaSupplier — agente di acquisti in Cina",
     'brand_slogan' => 'Approvvigionamento di qualsiasi prodotto direttamente dalle migliori fabbriche cinesi',
 
     'nav' => [
@@ -47,7 +48,7 @@ return [
     'home' => [
         'hero_title' => 'Approvviggiona qualsiasi prodotto direttamente da fabbriche verificate in Cina',
         'hero_title_html' => 'Approvviggiona qualsiasi prodotto direttamente <em>da fabbriche verificate in Cina</em>',
-        'hero_sub' => 'Dai beni di consumo alle macchinari industriali. Individuiamo la fabbrica giusta, ispezioniamo e negoziamo prezzi diretti di fabbrica nei principali distretti industriali cinesi entro 48 ore.',
+        'hero_sub' => "Dai beni di consumo ai macchinari industriali. Individuiamo il fornitore cinese più adatto al tuo prodotto, ispezioniamo la merce e negoziamo prezzi diretti di fabbrica nei principali distretti industriali cinesi entro 48 ore.",
         'form_card_title' => 'Richiedi un abbinamento con la fabbrica (preventivo in 48 h)',
         'search_ph' => 'Cerca prodotti, es. «auricolari», «scatole di imballaggio»…',
         'search_btn' => 'Cerca',
@@ -58,7 +59,7 @@ return [
         'blog_eyebrow' => 'Centro conoscenze',
         'why_eyebrow' => 'Perché gli acquirenti ci scelgono',
         'why_us' => 'I tuoi occhi e le tue mani di fiducia in fabbrica',
-        'why_sub' => 'Accesso diretto a oltre 100 distretti industriali cinesi, con verifica rigorosa, trasparenza dei prezzi e controllo qualità pre-spedizione.',
+        'why_sub' => "Accesso diretto a oltre 100 fornitori cinesi verificati nei principali distretti industriali, con audit rigorosi, prezzi trasparenti e controllo qualità prima della spedizione.",
         'latest_products' => 'Ultimi prodotti',
         'latest_posts' => 'Ultime guide per l\u2019acquisto',
         'view_all' => 'Vedi tutto',
@@ -154,6 +155,8 @@ return [
     ],
 
     'form' => [
+
+        'heading' => "Richiedi un preventivo",
         'name' => 'Il tuo nome',
         'email' => 'Indirizzo email',
         'phone' => 'Telefono / WhatsApp',

@@ -3,7 +3,8 @@
 return [
 
     // 站点品牌名（按语种本地化）。site_name() 优先读这里，缺失时回退 settings 的全局 site.name。
-    'name' => 'Chinese supplier',
+    'name' => "ChinaSupplier",
+    'entity_full' => "ChinaSupplier — China Sourcing Agent",
     'brand_slogan' => "Source Any Product Direct from China's Top Factories",
 
     'nav' => [
@@ -48,7 +49,7 @@ return [
     'home' => [
         'hero_title' => "Source Any Product Directly from China's Verified Factories",
         'hero_title_html' => "Source Any Product Directly <em>from China's Verified Factories</em>",
-        'hero_sub' => "From consumer goods to industrial machinery. We match, inspect, and negotiate factory-direct prices from top manufacturing clusters across China in 48 hours.",
+        'hero_sub' => "From consumer goods to industrial machinery. We match the right Chinese supplier for your product, inspect the goods, and negotiate factory-direct prices from China's leading manufacturing clusters in 48 hours.",
         'form_card_title' => 'Request a Factory Match (48h Quote)',
         'search_ph' => 'Search products, e.g. “earbuds”, “packaging box”…',
         'search_btn' => 'Search',
@@ -59,7 +60,7 @@ return [
         'blog_eyebrow' => 'Knowledge base',
         'why_eyebrow' => 'Why buyers choose us',
         'why_us' => 'Your Trusted Eyes & Hands on the Factory Floor',
-        'why_sub' => 'Direct access to 100+ Chinese manufacturing clusters with strict verification, price transparency, and pre-shipment quality inspection.',
+        'why_sub' => "Direct access to 100+ verified Chinese suppliers across the leading manufacturing clusters, with strict audits, transparent prices, and pre-shipment quality control.",
         'latest_products' => 'Latest Products',
         'latest_posts' => 'Latest Sourcing Guides',
         'view_all' => 'View all',
@@ -166,6 +167,8 @@ return [
     ],
 
     'form' => [
+
+        'heading' => "Request a quote",
         'name' => 'Your Name',
         'email' => 'Email Address',
         'phone' => 'Phone / WhatsApp',
