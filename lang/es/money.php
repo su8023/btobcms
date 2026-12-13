@@ -10,6 +10,8 @@ return [
 <p class="lede">Un agente de compras en China solo merece sus honorarios cuando puede demostrar tres cosas por escrito: quién es legalmente la fábrica, quién custodia el dinero y quién responde cuando el cartón no es el correcto. Esta página repasa los pasos de verificación, el flujo de ejecución en 1688, los canales de pago, las cifras AQL y las cláusulas contractuales que determinan si un primer pedido sale adelante.</p>
 
 <h2>Qué hace realmente un agente de compras en China — y las tres cosas que no puede hacer</h2>
+<p><strong>Respuesta breve:</strong> Un agente de compras en China cobra entre el 5% y el 10% del valor del pedido y solo compensa si documenta la identidad legal de la fábrica, custodia su pago en depósito y define quién responde cuando la mercancía falla la inspección AQL 2.5. Los cuatro pasos que un comprador no puede ejecutar desde el extranjero son búsqueda de proveedores, negociación de precio y MOQ, inspección previa al envío y consolidación de exportación.</p>
+
 <p>Un agente de compras ejecuta los cuatro pasos que un comprador no puede ejecutar desde el extranjero: búsqueda de proveedores, negociación de precio y MOQ, inspección previa al embarque y consolidación de exportación. Todo lo demás — el diseño, la decisión de utillaje, la marca y la aprobación del pago final — sigue siendo responsabilidad del comprador.</p>
 <p>No puede eximirte legalmente de tu responsabilidad de producto, no puede volver honesta a una fábrica prometiendo que "estará pendiente", y no puede recuperar dinero que ya salió de tu cuenta sin un contrato y un rastro documental. Esos tres límites explican por qué los pasos de verificación que siguen importan más que la tasa de comisión.</p>
 <p>Lo que entrega en la práctica un agente competente: de tres a cinco fábricas verificadas por producto en lugar de treinta resultados de búsqueda, un desglose de costes que separa material, mano de obra, utillaje y embalaje, un informe de inspección con recuento de defectos frente a un plan AQL, y un plan de consolidación que evita que cinco proveedores envíen cinco cartones medio vacíos.</p>
@@ -166,6 +168,8 @@ HTML,
 <p class="lede">Doce comprobaciones, unos noventa minutos de trabajo y podrá distinguir una fábrica real de un revendedor antes de que se mueva dinero. Esta es la lista que aplicamos a cada nuevo proveedor, en el orden que detecta el mayor número de fraudes en el menor tiempo.</p>
 
 <h2>La lista de 12 puntos de un vistazo</h2>
+<p><strong>Respuesta breve:</strong> Doce comprobaciones y unas 90 minutos de trabajo separan una fábrica real de un revendedor antes de mover dinero. Ordénelas así: licencia comercial y código de crédito social unificado, capacidad de producción y, al final, condiciones de pago. Cada comprobación tiene una condición de aprobación verificable en un documento o registro público.</p>
+
 <p>Aplique las comprobaciones en este orden: primero la identidad jurídica, después la capacidad y por último el dinero. Cada fila incluye una condición de aprobado que puede verificar en un documento o en un registro público, no en una conversación.</p>
 <table>
 <thead><tr><th>#</th><th>Comprobación</th><th>Dónde consultar</th><th>Condición de aprobado</th></tr></thead>

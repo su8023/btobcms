@@ -10,6 +10,8 @@ return [
 <p class="lede">A China sourcing agent is only worth the fee when they can prove three things on paper: who the factory legally is, who holds the money, and who is accountable when the carton is wrong. This page walks through the vetting steps, the 1688 execution flow, the payment rails, the AQL numbers, and the contract clauses that decide whether a first order survives.</p>
 
 <h2>What a China sourcing agent actually does — and the three things they cannot do</h2>
+<p><strong>Short answer:</strong> A China sourcing agent charges 5% to 10% of order value and is worth it only if it documents the factory's legal identity, holds your payment under escrow, and names who is accountable when goods fail AQL 2.5 inspection. The four steps a buyer cannot run from abroad are supplier discovery, price and MOQ negotiation, pre-shipment inspection, and export consolidation.</p>
+
 <p>A sourcing agent runs the four steps a buyer cannot run from abroad: supplier discovery, price and MOQ negotiation, pre-shipment inspection, and export consolidation. Everything else — the design, the tooling decision, the brand, the final payment approval — stays with the buyer.</p>
 <p>They cannot legally sign away your product liability, they cannot make a factory honest by promising to "keep an eye on it", and they cannot recover money that has already left your account without a contract and a paper trail. Those three limits explain why the vetting steps below matter more than the commission rate.</p>
 <p>What a competent agent delivers in practice: three to five vetted factories per product instead of thirty search results, a cost breakdown that separates material, labour, tooling and packaging, an inspection report with defect counts against an AQL plan, and a consolidation plan that stops five suppliers from shipping five half-empty cartons.</p>
@@ -168,6 +170,8 @@ HTML,
 <p class="lede">Twelve checks, roughly ninety minutes of work, and you can separate a real factory from a reseller before any money moves. This checklist is the one we run on every new supplier, in the order that catches the most fraud the fastest.</p>
 
 <h2>The 12-point checklist at a glance</h2>
+<p><strong>Short answer:</strong> Twelve checks, roughly 90 minutes of work, separate a real factory from a reseller before any money moves. Run them in this order: business licence and unified social credit code, production capacity, then payment terms. Each check has a pass condition verifiable from a document or a public registry, not from a conversation.</p>
+
 <p>Run the checks in this order: legal identity first, capability second, money last. Each row below has a pass condition you can verify from a document or a public registry, not from a conversation.</p>
 <table>
 <thead><tr><th>#</th><th>Check</th><th>Where to look</th><th>Pass condition</th></tr></thead>

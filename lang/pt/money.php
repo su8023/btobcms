@@ -10,6 +10,8 @@ return [
 <p class="lede">Um agente de sourcing na China só vale o honorário quando consegue provar no papel três coisas: quem é juridicamente a fábrica, quem detém o dinheiro e quem responde quando a caixa vem errada. Esta página percorre as etapas de verificação, o fluxo de execução no 1688, os trilhos de pagamento, os números de AQL e as cláusulas contratuais que decidem se um primeiro pedido sobrevive.</p>
 
 <h2>O que um agente de sourcing na China realmente faz — e as três coisas que ele não pode fazer</h2>
+<p><strong>Resposta curta:</strong> Um agente de compras na China cobra entre 5% e 10% do valor do pedido e só compensa se documentar a identidade legal da fábrica, guardar o seu pagamento em custódia e definir quem responde quando a mercadoria falha na inspeção AQL 2.5. Os quatro passos que um comprador não consegue executar do exterior são busca de fornecedores, negociação de preço e MOQ, inspeção antes do embarque e consolidação de exportação.</p>
+
 <p>Um agente de sourcing conduz as quatro etapas que um comprador não consegue conduzir do exterior: prospecção de fornecedores, negociação de preço e MOQ, inspeção pré-embarque e consolidação de exportação. Todo o resto — o design, a decisão sobre ferramental, a marca, a aprovação do pagamento final — continua com o comprador.</p>
 <p>Ele não pode, juridicamente, transferir a sua responsabilidade pelo produto com uma assinatura, não pode tornar uma fábrica honesta prometendo "ficar de olho" e não pode recuperar dinheiro que já saiu da sua conta sem um contrato e um rastro documental. Esses três limites explicam por que as etapas de verificação abaixo importam mais do que a taxa de comissão.</p>
 <p>O que um agente competente entrega na prática: de três a cinco fábricas verificadas por produto em vez de trinta resultados de busca, uma composição de custos que separa material, mão de obra, ferramental e embalagem, um laudo de inspeção com contagem de defeitos frente a um plano de AQL e um plano de consolidação que evita que cinco fornecedores embarquem cinco caixas de papelão semicheias.</p>
@@ -166,6 +168,8 @@ HTML,
 <p class="lede">Doze verificações, cerca de noventa minutos de trabalho e você consegue separar uma fábrica real de um revendedor antes que qualquer dinheiro mude de mãos. Esta é a lista que aplicamos em todo novo fornecedor, na ordem que detecta o maior volume de fraudes no menor tempo.</p>
 
 <h2>A lista de 12 pontos em resumo</h2>
+<p><strong>Resposta curta:</strong> Doze verificações e cerca de 90 minutos de trabalho separam uma fábrica real de um revendedor antes de qualquer transferência de dinheiro. A ordem é: licença comercial e código de crédito social unificado, capacidade de produção e, por último, condições de pagamento. Cada verificação tem uma condição de aprovação verificável num documento ou registo público.</p>
+
 <p>Faça as verificações nesta ordem: identidade jurídica primeiro, capacidade depois, dinheiro por último. Cada linha abaixo traz uma condição de aprovação que você pode comprovar com um documento ou um registro público, não com uma conversa.</p>
 <table>
 <thead><tr><th>#</th><th>Verificação</th><th>Onde consultar</th><th>Condição de aprovação</th></tr></thead>

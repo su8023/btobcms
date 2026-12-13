@@ -10,6 +10,8 @@ return [
 <p class="lede">Ein China-Sourcing-Agent ist seine Gebühr nur dann wert, wenn er drei Dinge auf Papier belegen kann: wer die Fabrik rechtlich ist, wer das Geld hält und wer haftet, wenn der Karton falsch ist. Diese Seite führt durch die Prüfschritte, den 1688-Ablauf, die Zahlungswege, die AQL-Werte und die Vertragsklauseln, die darüber entscheiden, ob eine Erstbestellung übersteht.</p>
 
 <h2>Was ein China-Sourcing-Agent tatsächlich leistet — und die drei Dinge, die er nicht leisten kann</h2>
+<p><strong>Kurzantwort:</strong> Ein China-Sourcing-Agent kostet 5 bis 10 Prozent des Auftragswerts und lohnt sich nur, wenn er die rechtliche Identität der Fabrik dokumentiert, Ihre Zahlung unter Treuhand hält und benennt, wer haftet, wenn Ware die AQL-2,5-Inspektion nicht besteht. Vier Schritte kann ein Einkäufer aus dem Ausland nicht selbst erledigen: Lieferantensuche, Preis- und MOQ-Verhandlung, Vorversandinspektion und Exportkonsolidierung.</p>
+
 <p>Ein Sourcing-Agent übernimmt die vier Schritte, die ein Einkäufer aus dem Ausland nicht selbst durchführen kann: Lieferantensuche, Verhandlung von Preis und MOQ, Vorversandinspektion und Exportkonsolidierung. Alles andere — das Design, die Werkzeugentscheidung, die Marke, die finale Zahlungsfreigabe — bleibt beim Käufer.</p>
 <p>Er kann Ihre Produkthaftung nicht rechtsgültig abwälzen, er kann eine Fabrik nicht ehrlich machen, indem er verspricht, „ein Auge darauf zu haben", und er kann Geld, das Ihr Konto bereits verlassen hat, ohne Vertrag und Papierspur nicht zurückholen. Diese drei Grenzen erklären, warum die folgenden Prüfschritte wichtiger sind als die Provisionshöhe.</p>
 <p>Was ein kompetenter Agent in der Praxis liefert: drei bis fünf geprüfte Fabriken pro Produkt statt dreißig Suchergebnisse, eine Kostenaufschlüsselung, die Material, Arbeit, Werkzeug und Verpackung trennt, einen Inspektionsbericht mit Fehlerzählungen gegen einen AQL-Plan und einen Konsolidierungsplan, der verhindert, dass fünf Lieferanten fünf halbleere Kartons verschicken.</p>
@@ -166,6 +168,8 @@ HTML,
 <p class="lede">Zwölf Prüfungen, rund neunzig Minuten Arbeit – und Sie können eine echte Fabrik von einem Wiederverkäufer unterscheiden, bevor auch nur ein Euro fließt. Diese Checkliste wenden wir bei jedem neuen Lieferanten an, und zwar in der Reihenfolge, die die meisten Betrugsfälle am schnellsten aufdeckt.</p>
 
 <h2>Die 12-Punkte-Checkliste auf einen Blick</h2>
+<p><strong>Kurzantwort:</strong> Zwölf Prüfungen und rund 90 Minuten Arbeit trennen eine echte Fabrik von einem Wiederverkäufer, bevor auch nur ein Euro fließt. Reihenfolge: Betriebserlaubnis und einheitlicher Sozialkreditcode, dann Produktionskapazität, zuletzt die Zahlungsbedingungen. Jede Prüfung hat eine Bestehensbedingung, die sich anhand eines Dokuments oder öffentlichen Registers überprüfen lässt.</p>
+
 <p>Führen Sie die Prüfungen in dieser Reihenfolge durch: zuerst die rechtliche Identität, dann die Leistungsfähigkeit, zuletzt das Geld. Jede Zeile unten enthält eine Bestehensbedingung, die Sie anhand eines Dokuments oder eines öffentlichen Registers überprüfen können – nicht anhand eines Gesprächs.</p>
 <table>
 <thead><tr><th>#</th><th>Prüfung</th><th>Wo nachsehen</th><th>Bestehensbedingung</th></tr></thead>

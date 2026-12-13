@@ -10,6 +10,8 @@ return [
 <p class="lede">Un agent d'approvisionnement en Chine ne vaut ses honoraires que s'il peut prouver par écrit trois choses : qui est juridiquement l'usine, qui détient l'argent et qui répond de la responsabilité quand le carton ne correspond pas. Cette page détaille les étapes de vérification, le déroulement d'une commande sur 1688, les circuits de paiement, les seuils AQL et les clauses contractuelles qui déterminent si une première commande passe ou casse.</p>
 
 <h2>Ce que fait réellement un agent d'approvisionnement en Chine — et les trois choses qu'il ne peut pas faire</h2>
+<p><strong>Réponse courte :</strong> Un agent d'achats en Chine prélève 5 à 10 % de la valeur de la commande et ne se justifie que s'il documente l'identité légale de l'usine, conserve votre paiement sous séquestre et désigne qui répond quand la marchandise échoue au contrôle AQL 2.5. Les quatre étapes qu'un acheteur ne peut pas mener depuis l'étranger sont la recherche de fournisseurs, la négociation du prix et du MOQ, l'inspection avant expédition et la consolidation d'export.</p>
+
 <p>Un agent d'approvisionnement pilote les quatre étapes qu'un acheteur ne peut pas mener depuis l'étranger : l'identification des fournisseurs, la négociation des prix et du MOQ, l'inspection avant expédition et le groupage à l'export. Tout le reste — le design, la décision d'outillage, la marque, la validation du paiement final — reste du ressort de l'acheteur.</p>
 <p>Il ne peut pas, par contrat, effacer votre responsabilité produit ; il ne peut pas rendre une usine honnête en promettant de « garder un œil dessus » ; et il ne peut pas récupérer un argent déjà sorti de votre compte sans contrat ni traçabilité documentaire. Ces trois limites expliquent pourquoi les étapes de vérification ci-dessous comptent plus que le taux de commission.</p>
 <p>Ce qu'un agent compétent livre concrètement : trois à cinq usines vérifiées par produit au lieu de trente résultats de recherche, une décomposition des coûts qui distingue matière, main-d'œuvre, outillage et emballage, un rapport d'inspection avec le décompte des défauts selon un plan AQL, et un plan de groupage qui évite que cinq fournisseurs expédient cinq cartons à moitié vides.</p>
@@ -166,6 +168,8 @@ HTML,
 <p class="lede">Douze vérifications, environ quatre-vingt-dix minutes de travail, et vous pouvez distinguer une véritable usine d'un revendeur avant tout transfert de fonds. Cette checklist est celle que nous appliquons à chaque nouveau fournisseur, dans l'ordre qui permet de détecter le plus de fraudes le plus vite.</p>
 
 <h2>La checklist en 12 points en un coup d'œil</h2>
+<p><strong>Réponse courte :</strong> Douze vérifications et environ 90 minutes de travail permettent de distinguer une vraie usine d'un revendeur avant tout transfert d'argent. L'ordre : licence commerciale et code de crédit social unifié, puis capacité de production, et enfin conditions de paiement. Chaque vérification a une condition de réussite vérifiable sur un document ou un registre public.</p>
+
 <p>Effectuez les vérifications dans cet ordre : l'identité juridique d'abord, la capacité ensuite, l'argent en dernier. Chaque ligne ci-dessous comporte une condition de validation que vous pouvez vérifier à partir d'un document ou d'un registre public, et non d'une conversation.</p>
 <table>
 <thead><tr><th>#</th><th>Vérification</th><th>Où vérifier</th><th>Condition de validation</th></tr></thead>

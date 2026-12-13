@@ -10,6 +10,8 @@ return [
 <p class="lede">Un agente di sourcing in Cina vale la sua commissione solo quando è in grado di dimostrare nero su bianco tre cose: chi è legalmente la fabbrica, chi detiene il denaro e chi risponde quando il cartone è sbagliato. Questa pagina illustra i passaggi di verifica, il flusso operativo su 1688, i canali di pagamento, i numeri AQL e le clausole contrattuali che decidono se un primo ordine sopravvive.</p>
 
 <h2>Che cosa fa davvero un agente di sourcing in Cina — e le tre cose che non può fare</h2>
+<p><strong>Risposta breve:</strong> Un agente di acquisti in Cina richiede il 5-10% del valore dell'ordine ed è utile solo se documenta l'identità legale della fabbrica, custodisce il pagamento in garanzia e indica chi risponde quando la merce fallisce l'ispezione AQL 2.5. I quattro passaggi che un acquirente non può svolgere dall'estero sono ricerca fornitori, negoziazione di prezzo e MOQ, ispezione pre spedizione e consolidamento export.</p>
+
 <p>Un agente di sourcing gestisce i quattro passaggi che un acquirente non può seguire dall'estero: ricerca dei fornitori, negoziazione di prezzo e MOQ, ispezione pre-spedizione e consolidamento dell'export. Tutto il resto — il design, la decisione sullo stampo, il marchio, l'approvazione finale del pagamento — resta in mano all'acquirente.</p>
 <p>Non può assumersi legalmente la vostra responsabilità da prodotto, non può rendere onesta una fabbrica promettendo di «tenerla d'occhio» e non può recuperare denaro già uscito dal vostro conto senza un contratto e una traccia documentale. Questi tre limiti spiegano perché i passaggi di verifica qui sotto contino più dell'aliquota di commissione.</p>
 <p>Che cosa consegna concretamente un agente competente: da tre a cinque fabbriche verificate per prodotto invece di trenta risultati di ricerca, un'analisi dei costi che separa materiale, manodopera, stampi e imballaggio, un rapporto di ispezione con il conteggio dei difetti rispetto a un piano AQL e un piano di consolidamento che impedisce a cinque fornitori di spedire cinque cartoni semivuoti.</p>
@@ -166,6 +168,8 @@ HTML,
 <p class="lede">Dodici controlli, circa novanta minuti di lavoro e puoi distinguere una vera fabbrica da un rivenditore prima che qualsiasi denaro cambi di mano. Questa checklist è quella che applichiamo a ogni nuovo fornitore, nell'ordine che smaschera il maggior numero di frodi nel minor tempo.</p>
 
 <h2>La checklist dei 12 controlli a colpo d'occhio</h2>
+<p><strong>Risposta breve:</strong> Dodici controlli e circa 90 minuti di lavoro distinguono una fabbrica reale da un rivenditore prima di qualsiasi movimento di denaro. L'ordine è: licenza commerciale e codice di credito sociale unificato, poi capacità produttiva e infine condizioni di pagamento. Ogni controllo ha una condizione di superamento verificabile su un documento o registro pubblico.</p>
+
 <p>Esegui i controlli in questo ordine: prima l'identità giuridica, poi la capacità produttiva, infine il denaro. Ogni riga riporta una condizione di superamento verificabile tramite un documento o un registro pubblico, non sulla base di una conversazione.</p>
 <table>
 <thead><tr><th>#</th><th>Controllo</th><th>Dove verificare</th><th>Condizione di superamento</th></tr></thead>
